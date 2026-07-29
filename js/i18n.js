@@ -172,6 +172,23 @@
 
     /* --- Blog Page --- */
     'blogPage.title': { it: 'Blog', en: 'Blog' },
+
+    /* --- JUNO Mini-Game --- */
+    'game.hint':            { it: '🎮 Clicca per giocare!', en: '🎮 Click to play!' },
+    'game.title':           { it: 'Difendi JUNO!', en: 'Defend JUNO!' },
+    'game.intro':           { it: 'I muoni cosmici stanno arrivando!\nIntercettali prima che colpiscano il rivelatore.', en: 'Cosmic muons are incoming!\nIntercept them before they hit the detector.' },
+    'game.controls.mouse':  { it: 'Clicca sui muoni per eliminarli', en: 'Click on muons to destroy them' },
+    'game.controls.touch':  { it: 'Tappa sui muoni per eliminarli', en: 'Tap on muons to destroy them' },
+    'game.start':           { it: '⚡ Inizia', en: '⚡ Start' },
+    'game.score':           { it: 'Punteggio', en: 'Score' },
+    'game.time':            { it: 'Tempo', en: 'Time' },
+    'game.lives':           { it: 'Vite', en: 'Lives' },
+    'game.over':            { it: 'Tempo Scaduto!', en: "Time's Up!" },
+    'game.defeated':        { it: 'JUNO è stato colpito!', en: 'JUNO has been hit!' },
+    'game.final':           { it: 'Punteggio Finale', en: 'Final Score' },
+    'game.best':            { it: 'Miglior Punteggio', en: 'Best Score' },
+    'game.replay':          { it: '🔄 Rigioca', en: '🔄 Replay' },
+    'game.close':           { it: '✕ Chiudi', en: '✕ Close' },
   };
 
   /* --- State --- */

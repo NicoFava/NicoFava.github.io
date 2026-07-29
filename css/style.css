@@ -1387,3 +1387,164 @@ section {
     padding: 2rem 1rem;
   }
 }
+
+/* ===================================================================
+   JUNO MINI-GAME — Easter egg styles
+   =================================================================== */
+
+/* --- Clickable JUNO Card --- */
+.juno-clickable {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.juno-clickable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.12), transparent 70%);
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.juno-clickable:hover::after {
+  opacity: 1;
+}
+
+.juno-clickable:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.2), var(--shadow-glow);
+}
+
+/* Game hint badge */
+.juno-game-hint {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+.juno-clickable:hover .juno-game-hint {
+  opacity: 1;
+}
+
+/* Pulse glow animation on the JUNO card */
+@keyframes junoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+  50% { box-shadow: 0 0 16px 4px rgba(96, 165, 250, 0.15); }
+}
+
+.juno-clickable {
+  animation: junoPulse 3s ease-in-out infinite;
+}
+
+.juno-clickable:hover {
+  animation: none;
+}
+
+/* --- Card hide when game is open --- */
+.juno-clickable.juno-hidden {
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: all 0.35s ease;
+}
+
+/* --- Game Wrapper (inline expansion) --- */
+.juno-game-wrapper {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.35s ease 0.1s;
+  position: relative;
+  border-radius: var(--radius-lg);
+  margin-top: 0;
+}
+
+.juno-game-wrapper.active {
+  max-height: 400px;
+  opacity: 1;
+  margin-top: 1.5rem;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 40px rgba(96, 165, 250, 0.1);
+}
+
+/* --- Game Canvas --- */
+.juno-game-canvas {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  touch-action: none;         /* Prevent scroll on touch */
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- Close Button --- */
+.juno-game-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.juno-game-wrapper.active .juno-game-close {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.juno-game-close:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+  .juno-game-wrapper.active {
+    max-height: 350px;
+  }
+
+  .juno-game-hint {
+    opacity: 0.7;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .juno-game-wrapper.active {
+    max-height: 300px;
+  }
+}
