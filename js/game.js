@@ -77,10 +77,18 @@
     return a + (b - a) * t;
   }
 
+  // Display-space dimensions (logical, not physical pixels)
+  function displayW() {
+    return canvas._displayW || (canvas.width / (window.devicePixelRatio || 1));
+  }
+  function displayH() {
+    return canvas._displayH || (canvas.height / (window.devicePixelRatio || 1));
+  }
+
   /* ── Muon Factory ── */
   function createMuon() {
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = displayW();
+    const H = displayH();
     const cx = W / 2;
     const cy = H / 2;
 
@@ -131,8 +139,8 @@
 
   /* ── Drawing ── */
   function drawJuno() {
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
+    const cx = displayW() / 2;
+    const cy = displayH() / 2;
     const r = JUNO_RADIUS;
 
     // Outer glow
@@ -225,7 +233,7 @@
 
   function drawHUD() {
     const pad = 12;
-    const W = canvas.width;
+    const W = displayW();
 
     // Background strip
     ctx.fillStyle = COLORS.hudBg;
@@ -259,8 +267,8 @@
 
   /* ── Screens ── */
   function drawStartScreen() {
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = displayW();
+    const H = displayH();
 
     // Background
     ctx.fillStyle = COLORS.screenOverlay;
@@ -306,8 +314,8 @@
   }
 
   function drawGameOverScreen() {
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = displayW();
+    const H = displayH();
 
     ctx.fillStyle = COLORS.screenOverlay;
     ctx.fillRect(0, 0, W, H);
@@ -388,8 +396,8 @@
       spawnTimer = lerp(SPAWN_INTERVAL_START, SPAWN_INTERVAL_END, progress);
     }
 
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
+    const cx = displayW() / 2;
+    const cy = displayH() / 2;
 
     // Update muons
     muons.forEach(m => {
@@ -432,8 +440,8 @@
   }
 
   function render() {
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = displayW();
+    const H = displayH();
 
     ctx.clearRect(0, 0, W, H);
 
@@ -510,8 +518,12 @@
   /* ── Input Handling ── */
   function getCanvasCoords(e) {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    // Game logic uses display (logical) coordinates, not physical pixels,
+    // because ctx.scale(dpr) is applied. So we map to display space.
+    const displayW = canvas._displayW || rect.width;
+    const displayH = canvas._displayH || rect.height;
+    const scaleX = displayW / rect.width;
+    const scaleY = displayH / rect.height;
 
     if (e.touches && e.touches.length > 0) {
       return {
@@ -530,8 +542,8 @@
     e.stopPropagation();
 
     const pos = getCanvasCoords(e);
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = displayW();
+    const H = displayH();
 
     if (gameState === 'start') {
       // Check start button
@@ -627,6 +639,9 @@
     canvas.style.height = displayH + 'px';
     canvas.width = displayW * dpr;
     canvas.height = displayH * dpr;
+
+    // Reset transform before applying scale to avoid cumulative scaling
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
 
     // Store display dimensions for coordinate calculations
