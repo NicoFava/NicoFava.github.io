@@ -1,22 +1,23 @@
 /* ===================================================================
    GAME.JS — JUNO Cosmic Muon Defender Mini-Game
    An Easter egg arcade game hidden in the JUNO highlight card.
+   Frame-rate independent (60/120/144/240 Hz) & keyboard accessible.
    =================================================================== */
 
 (function () {
   'use strict';
 
   /* ── Constants ── */
-  const GAME_DURATION = 60;       // seconds
+  const GAME_DURATION = 60;          // seconds
   const MAX_LIVES = 3;
   const MAX_MUONS = 30;
   const SPAWN_INTERVAL_START = 900;  // ms between spawns at start
   const SPAWN_INTERVAL_END = 300;    // ms between spawns at end
-  const MUON_BASE_SPEED = 1.2;
+  const MUON_BASE_SPEED = 1.2;       // logical px per 60Hz frame
   const MUON_SPEED_INCREASE = 0.8;   // additional speed by end of game
   const MUON_RADIUS = 8;
   const MUON_HIT_RADIUS = 28;        // generous click target
-  const MUON_HIT_RADIUS_TOUCH = 42;  // even bigger for touch
+  const MUON_HIT_RADIUS_TOUCH = 42;  // bigger for touch
   const JUNO_RADIUS = 30;
   const PARTICLE_COUNT = 8;          // explosion particles per hit
 
@@ -30,7 +31,7 @@
     muonFast: '#ffd43b',
     trail: 'rgba(255, 107, 107, 0.3)',
     explosion: ['#60a5fa', '#a78bfa', '#ffd43b', '#ff6b6b', '#4ade80'],
-    hudBg: 'rgba(10, 14, 23, 0.7)',
+    hudBg: 'rgba(10, 14, 23, 0.75)',
     textPrimary: '#f1f5f9',
     textAccent: '#60a5fa',
     textMuted: '#94a3b8',
@@ -38,7 +39,7 @@
     btnBg: '#60a5fa',
     btnText: '#0a0e17',
     liveFull: '#4ade80',
-    liveEmpty: '#374151',
+    liveEmpty: '#374151'
   };
 
   /* ── State ── */
@@ -58,7 +59,7 @@
   let gameOverReason = 'time'; // 'time' or 'lives'
 
   /* ── Wrapper & Card references ── */
-  let wrapper, card, closeBtn;
+  let wrapper, card, closeBtn, hintEl;
 
   /* ── Helpers ── */
   function t(key) {
@@ -73,16 +74,23 @@
     return Math.hypot(x2 - x1, y2 - y1);
   }
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
+  function lerp(a, b, f) {
+    return a + (b - a) * f;
   }
 
-  // Display-space dimensions (logical, not physical pixels)
   function displayW() {
     return canvas._displayW || (canvas.width / (window.devicePixelRatio || 1));
   }
   function displayH() {
     return canvas._displayH || (canvas.height / (window.devicePixelRatio || 1));
+  }
+
+  function updateCardHint() {
+    if (!hintEl) return;
+    const isOpen = gameState !== 'idle';
+    const key = isOpen ? 'game.hintActive' : 'game.hint';
+    hintEl.setAttribute('data-i18n', key);
+    hintEl.textContent = t(key);
   }
 
   /* ── Muon Factory ── */
@@ -92,20 +100,18 @@
     const cx = W / 2;
     const cy = H / 2;
 
-    // Spawn from random edge
     let sx, sy;
     const edge = Math.floor(Math.random() * 4);
     switch (edge) {
-      case 0: sx = rand(0, W); sy = -MUON_RADIUS; break;       // top
-      case 1: sx = W + MUON_RADIUS; sy = rand(0, H); break;    // right
-      case 2: sx = rand(0, W); sy = H + MUON_RADIUS; break;    // bottom
-      case 3: sx = -MUON_RADIUS; sy = rand(0, H); break;       // left
+      case 0: sx = rand(0, W); sy = -MUON_RADIUS; break;
+      case 1: sx = W + MUON_RADIUS; sy = rand(0, H); break;
+      case 2: sx = rand(0, W); sy = H + MUON_RADIUS; break;
+      case 3: sx = -MUON_RADIUS; sy = rand(0, H); break;
     }
 
     const progress = 1 - (timeLeft / GAME_DURATION);
     const speed = MUON_BASE_SPEED + MUON_SPEED_INCREASE * progress;
     const angle = Math.atan2(cy - sy, cx - sx);
-    // Add slight randomness to trajectory
     const jitter = rand(-0.25, 0.25);
 
     return {
@@ -115,8 +121,8 @@
       vy: Math.sin(angle + jitter) * speed,
       speed: speed,
       radius: isTouchDevice ? MUON_RADIUS * 1.3 : MUON_RADIUS,
-      trail: [],
-      alive: true,
+      trail: [{ x: sx, y: sy }],
+      alive: true
     };
   }
 
@@ -126,13 +132,14 @@
       const angle = (Math.PI * 2 / PARTICLE_COUNT) * i + rand(-0.3, 0.3);
       const speed = rand(2, 5);
       particles.push({
-        x, y,
+        x,
+        y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         life: 1.0,
         decay: rand(0.02, 0.05),
         color: COLORS.explosion[Math.floor(rand(0, COLORS.explosion.length))],
-        radius: rand(2, 5),
+        radius: rand(2, 5)
       });
     }
   }
@@ -143,7 +150,6 @@
     const cy = displayH() / 2;
     const r = JUNO_RADIUS;
 
-    // Outer glow
     const glow = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 2.5);
     glow.addColorStop(0, COLORS.junoGlow);
     glow.addColorStop(1, 'transparent');
@@ -152,14 +158,12 @@
     ctx.arc(cx, cy, r * 2.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Outer ring
     ctx.strokeStyle = 'rgba(96, 165, 250, 0.4)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Main sphere
     const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
     grad.addColorStop(0, '#93c5fd');
     grad.addColorStop(0.5, COLORS.junoCoreStart);
@@ -169,13 +173,11 @@
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Highlight
     ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.beginPath();
     ctx.arc(cx - r * 0.25, cy - r * 0.25, r * 0.45, 0, Math.PI * 2);
     ctx.fill();
 
-    // Label
     ctx.fillStyle = COLORS.textPrimary;
     ctx.font = `bold ${Math.max(11, r * 0.45)}px 'Space Grotesk', sans-serif`;
     ctx.textAlign = 'center';
@@ -184,7 +186,6 @@
   }
 
   function drawMuon(m) {
-    // Trail
     ctx.lineWidth = m.radius * 0.6;
     for (let i = 1; i < m.trail.length; i++) {
       const alpha = (i / m.trail.length) * 0.4;
@@ -195,7 +196,6 @@
       ctx.stroke();
     }
 
-    // Muon body
     const bodyGrad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.radius);
     bodyGrad.addColorStop(0, '#ffffff');
     bodyGrad.addColorStop(0.4, getMuonColor(m.speed, 1));
@@ -207,14 +207,11 @@
   }
 
   function getMuonColor(speed, alpha) {
-    const maxSpeed = MUON_BASE_SPEED + MUON_SPEED_INCREASE;
-    const ratio = (speed - MUON_BASE_SPEED) / MUON_SPEED_INCREASE;
+    const ratio = Math.max(0, Math.min(1, (speed - MUON_BASE_SPEED) / MUON_SPEED_INCREASE));
     let r, g, b;
     if (ratio < 0.5) {
-      // red → orange
       r = 255; g = Math.floor(107 + ratio * 2 * 62); b = Math.floor(107 - ratio * 2 * 107);
     } else {
-      // orange → yellow
       r = 255; g = Math.floor(169 + (ratio - 0.5) * 2 * 43); b = Math.floor((ratio - 0.5) * 2 * 59);
     }
     return `rgba(${r},${g},${b},${alpha})`;
@@ -222,20 +219,19 @@
 
   function drawParticles() {
     particles.forEach(p => {
-      ctx.globalAlpha = p.life;
+      ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius * p.life, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, Math.max(0.1, p.radius * p.life), 0, Math.PI * 2);
       ctx.fill();
     });
     ctx.globalAlpha = 1;
   }
 
   function drawHUD() {
-    const pad = 12;
+    const pad = 14;
     const W = displayW();
 
-    // Background strip
     ctx.fillStyle = COLORS.hudBg;
     ctx.fillRect(0, 0, W, 38);
 
@@ -256,13 +252,15 @@
     const secs = Math.floor(timeLeft % 60);
     ctx.fillText(`${mins}:${secs.toString().padStart(2, '0')}`, W / 2, 19);
 
-    // Lives (right)
+    // Lives (right — shifted slightly left so close button '✕' never overlaps!)
+    const rightOffset = 48;
     ctx.textAlign = 'right';
     for (let i = 0; i < MAX_LIVES; i++) {
-      const lx = W - pad - (MAX_LIVES - i - 1) * 22;
-      ctx.fillStyle = i < lives ? COLORS.liveFull : COLORS.liveEmpty;
+      const lx = W - rightOffset - (MAX_LIVES - i - 1) * 22;
+      ctx.globalAlpha = i < lives ? 1 : 0.25;
       ctx.fillText('🛡️', lx, 19);
     }
+    ctx.globalAlpha = 1;
   }
 
   /* ── Screens ── */
@@ -270,11 +268,9 @@
     const W = displayW();
     const H = displayH();
 
-    // Background
     ctx.fillStyle = COLORS.screenOverlay;
     ctx.fillRect(0, 0, W, H);
 
-    // Decorative muon particles in background
     const now = Date.now() / 1000;
     for (let i = 0; i < 12; i++) {
       const angle = (Math.PI * 2 / 12) * i + now * 0.3;
@@ -288,14 +284,12 @@
       ctx.fill();
     }
 
-    // Title
     ctx.fillStyle = COLORS.textPrimary;
     ctx.font = "bold 22px 'Space Grotesk', sans-serif";
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(t('game.title'), W / 2, H * 0.28);
+    ctx.fillText(t('game.title'), W / 2, H * 0.27);
 
-    // Subtitle
     ctx.fillStyle = COLORS.textMuted;
     ctx.font = "14px 'Inter', sans-serif";
     const introLines = t('game.intro').split('\n');
@@ -303,14 +297,12 @@
       ctx.fillText(line, W / 2, H * 0.42 + i * 22);
     });
 
-    // Controls hint
     ctx.fillStyle = COLORS.textMuted;
     ctx.font = "12px 'Inter', sans-serif";
     const controlText = isTouchDevice ? t('game.controls.touch') : t('game.controls.mouse');
     ctx.fillText(controlText, W / 2, H * 0.62);
 
-    // Start button (drawn, click detected in handler)
-    drawButton(t('game.start'), W / 2, H * 0.78, 140, 40);
+    drawButton(t('game.start'), W / 2, H * 0.78, 140, 40, false);
   }
 
   function drawGameOverScreen() {
@@ -320,7 +312,6 @@
     ctx.fillStyle = COLORS.screenOverlay;
     ctx.fillRect(0, 0, W, H);
 
-    // Title
     ctx.fillStyle = COLORS.textPrimary;
     ctx.font = "bold 22px 'Space Grotesk', sans-serif";
     ctx.textAlign = 'center';
@@ -328,7 +319,6 @@
     const title = gameOverReason === 'time' ? t('game.over') : t('game.defeated');
     ctx.fillText(title, W / 2, H * 0.2);
 
-    // Final score
     ctx.fillStyle = COLORS.textMuted;
     ctx.font = "14px 'Inter', sans-serif";
     ctx.fillText(t('game.final'), W / 2, H * 0.36);
@@ -336,14 +326,14 @@
     ctx.font = "bold 36px 'Space Grotesk', sans-serif";
     ctx.fillText(score, W / 2, H * 0.48);
 
-    // High score
     ctx.fillStyle = COLORS.textMuted;
     ctx.font = "13px 'Inter', sans-serif";
     ctx.fillText(`${t('game.best')}: ${highScore}`, W / 2, H * 0.6);
 
-    // Buttons
-    drawButton(t('game.replay'), W / 2 - 80, H * 0.78, 130, 36);
-    drawButton(t('game.close'), W / 2 + 80, H * 0.78, 130, 36, true);
+    const btnGap = W < 340 ? 68 : 80;
+    const btnWidth = W < 340 ? 115 : 130;
+    drawButton(t('game.replay'), W / 2 - btnGap, H * 0.78, btnWidth, 36, false);
+    drawButton(t('game.close'), W / 2 + btnGap, H * 0.78, btnWidth, 36, true);
   }
 
   function drawButton(text, x, y, w, h, outline) {
@@ -376,11 +366,12 @@
            my >= by - bh / 2 && my <= by + bh / 2;
   }
 
-  /* ── Game Loop ── */
+  /* ── Frame-Rate Independent Game Loop ── */
   function update(dt) {
     if (gameState !== 'playing') return;
 
-    // Timer
+    const frameScale = dt * 60; // Normalized to 60 FPS
+
     timeLeft -= dt;
     if (timeLeft <= 0) {
       timeLeft = 0;
@@ -388,7 +379,6 @@
       return;
     }
 
-    // Spawn muons
     spawnTimer -= dt * 1000;
     if (spawnTimer <= 0 && muons.length < MAX_MUONS) {
       muons.push(createMuon());
@@ -399,18 +389,19 @@
     const cx = displayW() / 2;
     const cy = displayH() / 2;
 
-    // Update muons
     muons.forEach(m => {
       if (!m.alive) return;
 
-      m.x += m.vx;
-      m.y += m.vy;
+      m.x += m.vx * frameScale;
+      m.y += m.vy * frameScale;
 
-      // Trail
-      m.trail.push({ x: m.x, y: m.y });
-      if (m.trail.length > 8) m.trail.shift();
+      /* Distance-based trail points so trail length is identical at 60Hz & 240Hz */
+      const lastPt = m.trail[m.trail.length - 1];
+      if (!lastPt || dist(m.x, m.y, lastPt.x, lastPt.y) >= 4) {
+        m.trail.push({ x: m.x, y: m.y });
+        if (m.trail.length > 9) m.trail.shift();
+      }
 
-      // Hit JUNO?
       if (dist(m.x, m.y, cx, cy) < JUNO_RADIUS + m.radius * 0.5) {
         m.alive = false;
         lives--;
@@ -421,40 +412,37 @@
       }
     });
 
-    // Clean dead muons
     muons = muons.filter(m => m.alive);
 
-    // Update explosion particles
+    const drag = Math.pow(0.96, frameScale);
     particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.96;
-      p.vy *= 0.96;
-      p.life -= p.decay;
+      p.x += p.vx * frameScale;
+      p.y += p.vy * frameScale;
+      p.vx *= drag;
+      p.vy *= drag;
+      p.life -= p.decay * frameScale;
     });
     particles = particles.filter(p => p.life > 0);
 
-    // Decay shake
-    if (shakeAmount > 0) shakeAmount *= 0.85;
+    if (shakeAmount > 0) shakeAmount *= Math.pow(0.85, frameScale);
     if (shakeAmount < 0.5) shakeAmount = 0;
   }
 
   function render() {
     const W = displayW();
     const H = displayH();
+    if (!W || !H) return;
 
     ctx.clearRect(0, 0, W, H);
 
-    // Apply shake
     if (shakeAmount > 0) {
       ctx.save();
       ctx.translate(rand(-shakeAmount, shakeAmount), rand(-shakeAmount, shakeAmount));
     }
 
     if (gameState === 'playing' || gameState === 'over') {
-      // Background subtle gradient
       const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.6);
-      bgGrad.addColorStop(0, 'rgba(96, 165, 250, 0.03)');
+      bgGrad.addColorStop(0, 'rgba(96, 165, 250, 0.04)');
       bgGrad.addColorStop(1, 'transparent');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
@@ -468,7 +456,6 @@
       ctx.restore();
     }
 
-    // Overlays
     if (gameState === 'playing') drawHUD();
     if (gameState === 'start') drawStartScreen();
     if (gameState === 'over') drawGameOverScreen();
@@ -476,7 +463,7 @@
 
   function gameLoop(timestamp) {
     if (!lastTime) lastTime = timestamp;
-    const dt = Math.min((timestamp - lastTime) / 1000, 0.1); // cap at 100ms
+    const dt = Math.min((timestamp - lastTime) / 1000, 0.1);
     lastTime = timestamp;
 
     update(dt);
@@ -495,6 +482,7 @@
     spawnTimer = 0;
     shakeAmount = 0;
     gameOverReason = 'time';
+    lastTime = 0;
     gameState = 'playing';
   }
 
@@ -518,22 +506,20 @@
   /* ── Input Handling ── */
   function getCanvasCoords(e) {
     const rect = canvas.getBoundingClientRect();
-    // Game logic uses display (logical) coordinates, not physical pixels,
-    // because ctx.scale(dpr) is applied. So we map to display space.
-    const displayW = canvas._displayW || rect.width;
-    const displayH = canvas._displayH || rect.height;
-    const scaleX = displayW / rect.width;
-    const scaleY = displayH / rect.height;
+    const dW = canvas._displayW || rect.width;
+    const dH = canvas._displayH || rect.height;
+    const scaleX = dW / rect.width;
+    const scaleY = dH / rect.height;
 
     if (e.touches && e.touches.length > 0) {
       return {
         x: (e.touches[0].clientX - rect.left) * scaleX,
-        y: (e.touches[0].clientY - rect.top) * scaleY,
+        y: (e.touches[0].clientY - rect.top) * scaleY
       };
     }
     return {
       x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top) * scaleY,
+      y: (e.clientY - rect.top) * scaleY
     };
   }
 
@@ -546,7 +532,6 @@
     const H = displayH();
 
     if (gameState === 'start') {
-      // Check start button
       if (isInButton(pos.x, pos.y, W / 2, H * 0.78, 140, 40)) {
         startGame();
       }
@@ -554,7 +539,6 @@
     }
 
     if (gameState === 'playing') {
-      // Try to hit muons (check closest first)
       const hitRadius = isTouchDevice ? MUON_HIT_RADIUS_TOUCH : MUON_HIT_RADIUS;
       let hitIndex = -1;
       let minDist = Infinity;
@@ -578,42 +562,49 @@
     }
 
     if (gameState === 'over') {
-      // Replay button
-      if (isInButton(pos.x, pos.y, W / 2 - 80, H * 0.78, 130, 36)) {
+      const btnGap = W < 340 ? 68 : 80;
+      const btnWidth = W < 340 ? 115 : 130;
+      if (isInButton(pos.x, pos.y, W / 2 - btnGap, H * 0.78, btnWidth, 36)) {
         startGame();
         return;
       }
-      // Close button
-      if (isInButton(pos.x, pos.y, W / 2 + 80, H * 0.78, 130, 36)) {
+      if (isInButton(pos.x, pos.y, W / 2 + btnGap, H * 0.78, btnWidth, 36)) {
         closeGame();
         return;
       }
     }
   }
 
-  /* ── Open / Close ── */
+  /* ── Open / Close (keeps 3-card grid intact!) ── */
   function openGame() {
     if (!wrapper || !card) return;
+    if (gameState !== 'idle') {
+      closeGame();
+      return;
+    }
 
-    // Detect touch
     isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
-    card.classList.add('juno-hidden');
+    card.classList.add('juno-active');
+    card.setAttribute('aria-expanded', 'true');
     wrapper.classList.add('active');
 
-    // Wait for CSS transition, then init canvas
+    resizeCanvas();
+    resetToStart();
+    updateCardHint();
+    if (!animFrameId) animFrameId = requestAnimationFrame(gameLoop);
+
+    /* Ensure final layout settles & gently bring game into viewport */
     setTimeout(() => {
+      if (gameState === 'idle') return;
       resizeCanvas();
-      resetToStart();
-      lastTime = 0;
-      if (!animFrameId) animFrameId = requestAnimationFrame(gameLoop);
-    }, 350);
+      wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 380);
   }
 
   function closeGame() {
     if (!wrapper || !card) return;
 
-    // Stop game loop
     if (animFrameId) {
       cancelAnimationFrame(animFrameId);
       animFrameId = null;
@@ -624,35 +615,33 @@
     particles = [];
 
     wrapper.classList.remove('active');
-    card.classList.remove('juno-hidden');
+    card.classList.remove('juno-active');
+    card.setAttribute('aria-expanded', 'false');
+    updateCardHint();
   }
 
   function resizeCanvas() {
     if (!canvas || !wrapper) return;
     const rect = wrapper.getBoundingClientRect();
-    // Use devicePixelRatio for crisp rendering
     const dpr = window.devicePixelRatio || 1;
-    const displayW = Math.floor(rect.width);
-    const displayH = Math.min(320, Math.floor(rect.width * 0.65));
+    const dW = Math.max(260, Math.floor(rect.width));
+    const dH = Math.min(340, Math.max(240, Math.floor(dW * 0.6)));
 
-    canvas.style.width = displayW + 'px';
-    canvas.style.height = displayH + 'px';
-    canvas.width = displayW * dpr;
-    canvas.height = displayH * dpr;
+    canvas.style.width = dW + 'px';
+    canvas.style.height = dH + 'px';
+    canvas.width = dW * dpr;
+    canvas.height = dH * dpr;
 
-    // Reset transform before applying scale to avoid cumulative scaling
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
 
-    // Store display dimensions for coordinate calculations
-    canvas._displayW = displayW;
-    canvas._displayH = displayH;
+    canvas._displayW = dW;
+    canvas._displayH = dH;
   }
 
   /* ── Visibility ── */
   function handleVisibility() {
     if (document.hidden && gameState === 'playing') {
-      // Pause: we just stop updating by resetting lastTime on resume
       lastTime = 0;
     }
   }
@@ -664,6 +653,12 @@
 
     if (!card || !wrapper) return;
 
+    // Keyboard & ARIA attributes on #juno-card
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-expanded', 'false');
+    card.setAttribute('aria-controls', 'juno-game-wrapper');
+
     // Create canvas
     canvas = document.createElement('canvas');
     canvas.className = 'juno-game-canvas';
@@ -673,42 +668,54 @@
 
     // Create close button
     closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
     closeBtn.className = 'juno-game-close';
     closeBtn.innerHTML = '✕';
     closeBtn.setAttribute('aria-label', 'Close game');
     closeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       closeGame();
+      card.focus();
     });
     wrapper.appendChild(closeBtn);
 
     // Create game hint on card
-    const hint = document.createElement('div');
-    hint.className = 'juno-game-hint';
-    hint.setAttribute('data-i18n', 'game.hint');
-    hint.textContent = t('game.hint');
-    card.appendChild(hint);
+    hintEl = document.createElement('div');
+    hintEl.className = 'juno-game-hint';
+    hintEl.setAttribute('data-i18n', 'game.hint');
+    hintEl.textContent = t('game.hint');
+    card.appendChild(hintEl);
 
-    // Card click → open game
+    // Card click & keyboard → toggle game
     card.addEventListener('click', openGame);
-    card.style.cursor = 'pointer';
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGame();
+      }
+    });
+
+    // Global Escape closes open game
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && gameState !== 'idle') {
+        closeGame();
+        card.focus();
+      }
+    });
 
     // Canvas input
     canvas.addEventListener('click', handleInteraction);
     canvas.addEventListener('touchstart', handleInteraction, { passive: false });
 
-    // Visibility
+    // Visibility & Resize
     document.addEventListener('visibilitychange', handleVisibility);
-
-    // Resize
     window.addEventListener('resize', () => {
       if (gameState !== 'idle') resizeCanvas();
-    });
+    }, { passive: true });
 
     // Listen for lang changes to update live text
     window.addEventListener('langchange', () => {
-      // Update hint text
-      if (hint) hint.textContent = t('game.hint');
+      updateCardHint();
     });
   }
 

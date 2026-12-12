@@ -1,5 +1,5 @@
 /* ===================================================================
-   MAIN.JS — Navigation, scroll effects, and UI interactions
+   MAIN.JS — Navigation, scroll effects, accessibility & UI interactions
    =================================================================== */
 
 (function () {
@@ -7,39 +7,110 @@
 
   document.addEventListener('DOMContentLoaded', function () {
 
-    /* === Navbar scroll effect === */
+    /* === Navbar scroll, progress bar & Back-to-top === */
     const navbar = document.querySelector('.navbar');
-    let lastScroll = 0;
+    const progressBar = document.getElementById('scroll-progress');
+    const backToTopBtn = document.getElementById('back-to-top');
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
-    function handleNavbarScroll() {
+    function highlightActiveSection() {
+      if (navAnchors.length === 0) return;
+
       const currentScroll = window.scrollY;
-      if (currentScroll > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
+
+      /* Clear highlight when user is in the top Hero section */
+      if (currentScroll < 200) {
+        navAnchors.forEach(item => item.classList.remove('active'));
+        return;
       }
-      lastScroll = currentScroll;
+
+      /* Highlight last anchor (#contact) when scrolled to bottom of page */
+      const atBottom = (window.innerHeight + currentScroll) >= (document.documentElement.scrollHeight - 50);
+      if (atBottom) {
+        const lastSection = sections[sections.length - 1];
+        if (lastSection) {
+          const lastId = '#' + lastSection.getAttribute('id');
+          navAnchors.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === lastId);
+          });
+          return;
+        }
+      }
+
+      const probeY = currentScroll + 220;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+
+        if (probeY >= sectionTop && probeY < sectionTop + sectionHeight) {
+          navAnchors.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === '#' + sectionId);
+          });
+        }
+      });
     }
 
-    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+    let scrollTicking = false;
+    function updateScrollUI() {
+      const currentScroll = window.scrollY;
+
+      if (navbar) {
+        navbar.classList.toggle('scrolled', currentScroll > 50);
+      }
+
+      if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (currentScroll / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', currentScroll > 420);
+      }
+
+      highlightActiveSection();
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollUI);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    /* Run once immediately on initial page load */
+    updateScrollUI();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     /* === Mobile menu === */
     const hamburger = document.querySelector('.nav-hamburger');
     const navLinks = document.querySelector('.nav-links');
     const navOverlay = document.querySelector('.nav-overlay');
 
+    function setMenuOpen(isOpen) {
+      if (!hamburger || !navLinks) return;
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      navLinks.classList.toggle('open', isOpen);
+      if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
     function toggleMenu() {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('open');
-      navOverlay.classList.toggle('active');
-      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+      const isOpen = navLinks && !navLinks.classList.contains('open');
+      setMenuOpen(Boolean(isOpen));
     }
 
     function closeMenu() {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
-      navOverlay.classList.remove('active');
-      document.body.style.overflow = '';
+      setMenuOpen(false);
     }
 
     if (hamburger) {
@@ -50,70 +121,25 @@
       navOverlay.addEventListener('click', closeMenu);
     }
 
-    /* Close menu on link click */
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
+    if (navLinks) {
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    }
+
+    /* Close mobile menu on Escape or desktop resize */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks && navLinks.classList.contains('open')) {
+        closeMenu();
+        if (hamburger) hamburger.focus();
+      }
     });
 
-    /* === Active section highlighting === */
-    const sections = document.querySelectorAll('section[id]');
-    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-
-    function highlightActiveSection() {
-      const scrollY = window.scrollY + 200;
-
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const sectionId = section.getAttribute('id');
-
-        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-          navAnchors.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === '#' + sectionId) {
-              item.classList.add('active');
-            }
-          });
-        }
-      });
-    }
-
-    if (navAnchors.length > 0) {
-      window.addEventListener('scroll', highlightActiveSection, { passive: true });
-    }
-
-    /* === Tab Toggle (Experience / Education) === */
-    const tabContainer = document.getElementById('exp-tabs');
-    if (tabContainer) {
-      const tabButtons = tabContainer.querySelectorAll('button');
-      tabButtons.forEach(btn => {
-        btn.addEventListener('click', function () {
-          const targetTab = this.dataset.tab;
-
-          /* Update active button */
-          tabButtons.forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-
-          /* Show/hide panels */
-          document.querySelectorAll('.timeline-panel').forEach(panel => {
-            panel.classList.remove('active');
-          });
-          const targetPanel = document.getElementById('panel-' + targetTab);
-          if (targetPanel) {
-            targetPanel.classList.add('active');
-
-            /* Re-trigger reveal animations for newly visible elements */
-            targetPanel.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-              if ('IntersectionObserver' in window) {
-                revealObserver.observe(el);
-              } else {
-                el.classList.add('visible');
-              }
-            });
-          }
-        });
-      });
-    }
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 768 && navLinks && navLinks.classList.contains('open')) {
+        closeMenu();
+      }
+    }, { passive: true });
 
     /* === Scroll reveal (Intersection Observer) === */
     const revealElements = document.querySelectorAll('.reveal');
@@ -129,17 +155,112 @@
         });
       }, {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '0px 0px -40px 0px'
       });
 
       revealElements.forEach(el => revealObserver.observe(el));
     } else {
-      /* Fallback: show all */
       revealElements.forEach(el => el.classList.add('visible'));
     }
 
-    /* Expose revealObserver for tab toggle to use */
     window._revealObserver = revealObserver;
+
+    /* === Tab Toggle (Experience / Education) with ARIA & Keyboard === */
+    const tabContainer = document.getElementById('exp-tabs');
+    if (tabContainer) {
+      const tabButtons = Array.from(tabContainer.querySelectorAll('button[data-tab]'));
+
+      function activateTab(btn, moveFocus) {
+        const targetTab = btn.dataset.tab;
+
+        tabButtons.forEach(b => {
+          const isSelected = b === btn;
+          b.classList.toggle('active', isSelected);
+          b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          b.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+
+        if (moveFocus) btn.focus();
+
+        document.querySelectorAll('.timeline-panel').forEach(panel => {
+          const isTarget = panel.id === 'panel-' + targetTab;
+          panel.classList.toggle('active', isTarget);
+          panel.hidden = !isTarget;
+
+          if (isTarget) {
+            panel.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+              if (revealObserver) {
+                revealObserver.observe(el);
+              } else {
+                el.classList.add('visible');
+              }
+            });
+          }
+        });
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', function () {
+          activateTab(this, false);
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const nextIdx = (idx + dir + tabButtons.length) % tabButtons.length;
+            activateTab(tabButtons[nextIdx], true);
+          }
+        });
+      });
+    }
+
+    /* === Quick Copy Email Buttons === */
+    document.querySelectorAll('.copy-email-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const email = this.getAttribute('data-email');
+        if (!email) return;
+
+        const showCopied = () => {
+          const copiedLabel = window.i18n ? window.i18n.t('contact.copied') : '✓ Copied!';
+          this.textContent = copiedLabel;
+          this.classList.add('copied');
+          clearTimeout(this._copyTimer);
+          this._copyTimer = setTimeout(() => {
+            this.classList.remove('copied');
+            this.textContent = window.i18n ? window.i18n.t('contact.copy') : 'Copy';
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(showCopied).catch(() => {
+            fallbackCopy(email, showCopied);
+          });
+        } else {
+          fallbackCopy(email, showCopied);
+        }
+      });
+    });
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (_) {
+        /* Ignore */
+      }
+      document.body.removeChild(ta);
+    }
 
     /* === Dynamic footer year === */
     const yearEl = document.getElementById('current-year');
@@ -151,7 +272,7 @@
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        if (!targetId || targetId === '#') return;
 
         const target = document.querySelector(targetId);
         if (target) {

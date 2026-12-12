@@ -5,8 +5,64 @@
 (function () {
   'use strict';
 
+  /* --- Per-page <title> & <meta name="description"> --- */
+  const pageMeta = {
+    home: {
+      title: {
+        it: 'Nicolò Favagrossa — Particle Physics & R&D',
+        en: 'Nicolò Favagrossa — Particle Physics & R&D'
+      },
+      description: {
+        it: 'Studente magistrale in Fisica delle Particelle e Astroparticelle all\'Università degli Studi di Milano. Portfolio, progetti scientifici, analisi dati e R&D.',
+        en: 'Master\'s student in Particle & Astroparticle Physics at the University of Milan. Portfolio, scientific projects, data analysis, and R&D.'
+      }
+    },
+    projects: {
+      title: {
+        it: 'Progetti — Nicolò Favagrossa',
+        en: 'Projects — Nicolò Favagrossa'
+      },
+      description: {
+        it: 'Esplora nel dettaglio i progetti di Nicolò Favagrossa: analisi dati per JUNO, ATLAS, IceCube, Auger e simulazioni Monte Carlo in C++/ROOT e Python.',
+        en: 'Explore Nicolò Favagrossa\'s projects in detail: data analysis for JUNO, ATLAS, IceCube, Auger, and Monte Carlo simulations in C++/ROOT and Python.'
+      }
+    },
+    teaching: {
+      title: {
+        it: 'Teaching — Nicolò Favagrossa',
+        en: 'Teaching — Nicolò Favagrossa'
+      },
+      description: {
+        it: 'Materiale didattico su Matematica e Fisica in arrivo. Spiegazioni, esercizi e risorse per studenti.',
+        en: 'Educational material on Mathematics and Physics coming soon. Explanations, exercises, and resources for students.'
+      }
+    },
+    blog: {
+      title: {
+        it: 'Blog — Nicolò Favagrossa',
+        en: 'Blog — Nicolò Favagrossa'
+      },
+      description: {
+        it: 'Articoli su fisica delle particelle, analisi dati, esperienze di laboratorio e molto altro. In arrivo.',
+        en: 'Articles on particle physics, data analysis, laboratory experiences, and more. Coming soon.'
+      }
+    },
+    error404: {
+      title: {
+        it: '404 — Pagina non trovata | Nicolò Favagrossa',
+        en: '404 — Page Not Found | Nicolò Favagrossa'
+      },
+      description: {
+        it: 'La pagina richiesta non è stata trovata.',
+        en: 'The requested page could not be found.'
+      }
+    }
+  };
+
   const translations = {
-    /* --- Navbar --- */
+    /* --- Accessibility & Navigation --- */
+    'nav.skip': { it: 'Vai al contenuto principale', en: 'Skip to main content' },
+    'nav.backToTop': { it: 'Torna su', en: 'Back to top' },
     'nav.about': { it: 'Chi sono', en: 'About' },
     'nav.experience': { it: 'Percorso', en: 'Journey' },
     'nav.skills': { it: 'Competenze', en: 'Skills' },
@@ -16,6 +72,10 @@
     'nav.blog': { it: 'Blog', en: 'Blog' },
 
     /* --- Hero --- */
+    'hero.badge': {
+      it: '⚛️ Fisica delle Particelle & R&D · Milano',
+      en: '⚛️ Particle Physics & R&D · Milan'
+    },
     'hero.greeting': { it: 'Ciao, mi chiamo', en: 'Hi, my name is' },
     'hero.name': { it: 'Nicolò Favagrossa', en: 'Nicolò Favagrossa' },
     'hero.tagline': {
@@ -24,6 +84,7 @@
     },
     'hero.cta.projects': { it: 'Scopri i miei progetti', en: 'Explore my projects' },
     'hero.cta.cv': { it: '📄 Scarica CV', en: '📄 Download CV' },
+    'hero.scroll': { it: 'Scorri', en: 'Scroll' },
 
     /* --- About --- */
     'about.title': { it: 'Chi sono', en: 'About Me' },
@@ -86,24 +147,39 @@
       en: 'Thesis: independent cosmic muon analysis from the first raw data of the JUNO detector, developed in C++/ROOT. Development of an independent data analysis method with benchmarking against the official JUNO collaboration algorithms.'
     },
 
-    /* --- Skills --- */
+    /* --- Skills (preserve <span class="icon"> styling) --- */
     'skills.title': { it: 'Competenze Tecniche', en: 'Technical Skills' },
     'skills.subtitle': { it: 'Strumenti e tecnologie che utilizzo quotidianamente', en: 'Tools and technologies I use daily' },
-    'skills.cat1': { it: '💻 Programmazione', en: '💻 Programming' },
-    'skills.cat2': { it: '📊 Analisi Dati', en: '📊 Data Analysis' },
-    'skills.cat3': { it: '🔬 Lab & Hardware', en: '🔬 Lab & Hardware' },
+    'skills.cat1': { it: '<span class="icon">💻</span> Programmazione', en: '<span class="icon">💻</span> Programming' },
+    'skills.cat2': { it: '<span class="icon">📊</span> Analisi Dati', en: '<span class="icon">📊</span> Data Analysis' },
+    'skills.cat3': { it: '<span class="icon">🔬</span> Lab & Hardware', en: '<span class="icon">🔬</span> Lab & Hardware' },
+    'skills.tag.stat': { it: 'Analisi Statistica', en: 'Statistical Analysis' },
+    'skills.tag.detectors': { it: 'Rivelatori', en: 'Detectors' },
+    'skills.tag.electronics': { it: 'Elettronica', en: 'Electronics' },
+    'skills.tag.calibration': { it: 'Calibrazione Sensori', en: 'Sensor Calibration' },
+    'skills.tag.setups': { it: 'Setup Sperimentali', en: 'Experimental Setups' },
 
-    /* --- Projects --- */
-    'projects.title': { it: 'Progetti', en: 'Projects' },
+    /* --- Projects & PDF Viewer --- */
+    'projects.title': { it: 'Progetti in Evidenza', en: 'Featured Projects' },
     'projects.subtitle': {
       it: 'I miei progetti principali — dalla fisica delle particelle alla simulazione Monte Carlo',
       en: 'My main projects — from particle physics to Monte Carlo simulation'
     },
-    'projects.viewAll': { it: 'Vedi tutti i progetti →', en: 'View all projects →' },
+    'projects.viewAll': { it: 'Esplora tutti i progetti →', en: 'Explore all projects →' },
+    'projects.filter.all': { it: 'Tutti', en: 'All' },
+    'projects.filter.python': { it: 'Python', en: 'Python' },
+    'projects.filter.cpp': { it: 'C++ / ROOT', en: 'C++ / ROOT' },
+    'projects.filter.slides': { it: '📊 Con Presentazione', en: '📊 With Slides' },
+    'projects.slides': { it: '📊 Presentazione', en: '📊 Presentation' },
+    'projects.slidesFull': { it: '📊 Vedi Presentazione', en: '📊 View Presentation' },
+    'projects.code': { it: 'GitHub ↗', en: 'GitHub ↗' },
+    'pdf.openTab': { it: '↗ Nuova scheda', en: '↗ New tab' },
+    'pdf.download': { it: '⬇ Scarica', en: '⬇ Download' },
+    'pdf.close': { it: 'Chiudi', en: 'Close' },
 
     /* Project-specific contexts (rich descriptions beyond GitHub) */
     'project.higgs-production-analysis.context': {
-      it: 'Analisi computazionale per l\'identificazione dei meccanismi di produzione del Bosone di Higgs a LHC. Simulazione Monte Carlo con MadGraph5, Pythia8 e Delphes delle topologie principali (ggF, VBF, WH, ZH) e analisi \"blind\" su campioni ATLAS Open Data nel canale H → ZZ* → 4ℓ.',
+      it: 'Analisi computazionale per l\'identificazione dei meccanismi di produzione del Bosone di Higgs a LHC. Simulazione Monte Carlo con MadGraph5, Pythia8 e Delphes delle topologie principali (ggF, VBF, WH, ZH) e analisi "blind" su campioni ATLAS Open Data nel canale H → ZZ* → 4ℓ.',
       en: 'Computational analysis for identifying Higgs boson production mechanisms at the LHC. Monte Carlo simulation with MadGraph5, Pythia8, and Delphes of the main topologies (ggF, VBF, WH, ZH), and blind analysis on ATLAS Open Data samples in the H → ZZ* → 4ℓ channel.'
     },
     'project.icecube-neutrino-analysis.context': {
@@ -141,13 +217,14 @@
     'contact.email.uni': { it: 'Email Istituzionale', en: 'University Email' },
     'contact.linkedin': { it: 'LinkedIn', en: 'LinkedIn' },
     'contact.github': { it: 'GitHub', en: 'GitHub' },
+    'contact.copy': { it: 'Copia', en: 'Copy' },
+    'contact.copied': { it: '✓ Copiata!', en: '✓ Copied!' },
 
     /* --- Footer --- */
     'footer.made': { it: 'Fatto con', en: 'Made with' },
     'footer.and': { it: 'e', en: 'and' },
-    'footer.coffee': { it: 'caffè', en: 'coffee' },
 
-    /* --- Coming Soon pages --- */
+    /* --- Coming Soon & 404 pages --- */
     'coming.teaching.title': { it: 'In Arrivo', en: 'Coming Soon' },
     'coming.teaching.text': {
       it: 'Sto preparando materiale didattico su Matematica e Fisica — spiegazioni, esercizi e risorse pensate per rendere questi argomenti più accessibili. Resta sintonizzato!',
@@ -160,6 +237,13 @@
     },
     'coming.backHome': { it: '← Torna alla Home', en: '← Back to Home' },
 
+    'error404.badge': { it: 'Errore 404', en: 'Error 404' },
+    'error404.title': { it: 'Particella non rilevata', en: 'Particle Not Detected' },
+    'error404.text': {
+      it: 'La traiettoria richiesta sembra essere uscita dal rivelatore. La pagina che cerchi non esiste o è stata spostata.',
+      en: 'The requested trajectory seems to have escaped the detector. The page you are looking for does not exist or has been moved.'
+    },
+
     /* --- Projects Page --- */
     'projectsPage.title': { it: 'Tutti i Progetti', en: 'All Projects' },
     'projectsPage.subtitle': {
@@ -167,14 +251,9 @@
       en: 'Explore my projects in detail — from data analysis to Monte Carlo simulation'
     },
 
-    /* --- Teaching Page --- */
-    'teachingPage.title': { it: 'Teaching', en: 'Teaching' },
-
-    /* --- Blog Page --- */
-    'blogPage.title': { it: 'Blog', en: 'Blog' },
-
     /* --- JUNO Mini-Game --- */
     'game.hint':            { it: '🎮 Clicca per giocare!', en: '🎮 Click to play!' },
+    'game.hintActive':      { it: '🎮 In corso · Chiudi', en: '🎮 Playing · Close' },
     'game.title':           { it: 'Difendi JUNO!', en: 'Defend JUNO!' },
     'game.intro':           { it: 'I muoni cosmici stanno arrivando!\nIntercettali prima che colpiscano il rivelatore.', en: 'Cosmic muons are incoming!\nIntercept them before they hit the detector.' },
     'game.controls.mouse':  { it: 'Clicca sui muoni per eliminarli', en: 'Click on muons to destroy them' },
@@ -188,15 +267,15 @@
     'game.final':           { it: 'Punteggio Finale', en: 'Final Score' },
     'game.best':            { it: 'Miglior Punteggio', en: 'Best Score' },
     'game.replay':          { it: '🔄 Rigioca', en: '🔄 Replay' },
-    'game.close':           { it: '✕ Chiudi', en: '✕ Close' },
+    'game.close':           { it: '✕ Chiudi', en: '✕ Close' }
   };
 
   /* --- State --- */
   let currentLang = localStorage.getItem('lang') || detectLang();
 
   function detectLang() {
-    const browserLang = navigator.language || navigator.userLanguage;
-    return browserLang.startsWith('it') ? 'it' : 'en';
+    const browserLang = navigator.language || navigator.userLanguage || 'it';
+    return browserLang.toLowerCase().startsWith('it') ? 'it' : 'en';
   }
 
   /* --- Apply translations --- */
@@ -208,15 +287,40 @@
       }
     });
 
+    /* Translate aria-label / title attributes where requested */
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (translations[key] && translations[key][currentLang]) {
+        el.setAttribute('aria-label', translations[key][currentLang]);
+        if (el.hasAttribute('title')) {
+          el.setAttribute('title', translations[key][currentLang]);
+        }
+      }
+    });
+
     /* Update HTML lang attribute */
     document.documentElement.lang = currentLang;
 
+    /* Update page <title> & <meta name="description"> */
+    const pageKey = document.body ? document.body.getAttribute('data-page') : null;
+    if (pageKey && pageMeta[pageKey]) {
+      if (pageMeta[pageKey].title[currentLang]) {
+        document.title = pageMeta[pageKey].title[currentLang];
+      }
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && pageMeta[pageKey].description[currentLang]) {
+        metaDesc.setAttribute('content', pageMeta[pageKey].description[currentLang]);
+      }
+    }
+
     /* Update toggle buttons */
     document.querySelectorAll('.lang-toggle button').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      const isActive = btn.dataset.lang === currentLang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
-    /* Dispatch event for other modules (e.g., projects.js) */
+    /* Dispatch event for other modules (e.g., projects.js, game.js) */
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: currentLang } }));
   }
 
@@ -232,6 +336,7 @@
       return currentLang;
     },
     setLang: function (lang) {
+      if (lang !== 'it' && lang !== 'en') return;
       currentLang = lang;
       localStorage.setItem('lang', lang);
       applyTranslations();

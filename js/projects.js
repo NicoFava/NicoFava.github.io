@@ -1,12 +1,15 @@
 /* ===================================================================
-   PROJECTS.JS — Fetch GitHub repos and render project cards
+   PROJECTS.JS — Fetch GitHub repos, filter & render project cards
    Supports two modes:
-   - Home page (preview): shows first 3 pinned repos with compact cards
-   - Projects page (full): shows all pinned repos with expanded cards
+   - Home page (preview): shows first 3 pinned repos in a 3-column grid
+   - Projects page (full): shows all pinned repos with filters & PDF modal
    =================================================================== */
 
 (function () {
   'use strict';
+
+  const CACHE_KEY = 'nf_github_repos_v1';
+  const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
   /* --- Pinned repos configuration --- */
   const PINNED_REPOS = [
@@ -40,7 +43,7 @@
     'C': '#555555'
   };
 
-  /* --- Extended project data for the Projects page --- */
+  /* --- Extended project data --- */
   const PROJECT_DETAILS = {
     'higgs-production-analysis': {
       techStack: ['Python', 'MadGraph5', 'Pythia8', 'Delphes', 'PyROOT', 'ROOT'],
@@ -166,7 +169,7 @@
     }
   };
 
-  /* --- Fallback data (in case GitHub API rate-limits) --- */
+  /* --- Fallback data (in case GitHub API rate-limits or offline) --- */
   const FALLBACK_DATA = [
     {
       name: 'higgs-production-analysis',
@@ -219,28 +222,104 @@
     }
   ];
 
-  /* --- Detect page mode --- */
+  /* --- Detect page mode & state --- */
   const isProjectsPage = document.getElementById('projects-page-container') !== null;
   const container = document.getElementById(isProjectsPage ? 'projects-page-container' : 'projects-container');
+  const filterContainer = document.getElementById('projects-filters');
 
   if (!container) return;
 
+  let cachedRepos = null;
+  let currentFilter = 'all';
+  let lastTriggerBtn = null;
+
+  function t(key, fallback) {
+    if (window.i18n && window.i18n.t) {
+      const val = window.i18n.t(key);
+      return val !== key ? val : (fallback || key);
+    }
+    return fallback || key;
+  }
+
+  function matchesFilter(repo, filter) {
+    if (filter === 'all') return true;
+    const details = PROJECT_DETAILS[repo.name] || {};
+    const stack = details.techStack || [];
+
+    if (filter === 'python') {
+      return repo.language === 'Python' || stack.includes('Python');
+    }
+    if (filter === 'cpp') {
+      return repo.language === 'C++' || stack.some(s => s.includes('C++') || s.includes('ROOT'));
+    }
+    if (filter === 'slides') {
+      return Boolean(details.presentation);
+    }
+    return true;
+  }
+
+  function getPinnedRepos(repos) {
+    return PINNED_REPOS
+      .map(name => repos.find(r => r.name === name))
+      .filter(Boolean);
+  }
+
+  /* --- Render filter pills on Projects page --- */
+  function renderFilters(repos) {
+    if (!filterContainer || !isProjectsPage) return;
+
+    const pinned = getPinnedRepos(repos);
+    const filters = [
+      { id: 'all', label: t('projects.filter.all', 'Tutti'), count: pinned.length },
+      { id: 'python', label: t('projects.filter.python', 'Python'), count: pinned.filter(r => matchesFilter(r, 'python')).length },
+      { id: 'cpp', label: t('projects.filter.cpp', 'C++ / ROOT'), count: pinned.filter(r => matchesFilter(r, 'cpp')).length },
+      { id: 'slides', label: t('projects.filter.slides', '📊 Con Presentazione'), count: pinned.filter(r => matchesFilter(r, 'slides')).length }
+    ];
+
+    filterContainer.innerHTML = filters.map(f => `
+      <button type="button" class="filter-pill${currentFilter === f.id ? ' active' : ''}" data-filter="${f.id}" aria-pressed="${currentFilter === f.id}">
+        <span>${f.label}</span>
+        <span class="filter-count">${f.count}</span>
+      </button>
+    `).join('');
+  }
+
   /* --- Render a compact project card (Home) --- */
-  function createProjectCard(repo) {
+  function createProjectCard(repo, immediateVisible) {
     const icon = PROJECT_ICONS[repo.name] || '📁';
     const langColor = LANG_COLORS[repo.language] || '#ccc';
     const contextKey = `project.${repo.name}.context`;
     const context = window.i18n ? window.i18n.t(contextKey) : repo.description;
     const displayContext = (context === contextKey) ? repo.description : context;
+    const details = PROJECT_DETAILS[repo.name];
 
-    const card = document.createElement('div');
-    card.className = 'project-card reveal';
+    let compactTechHTML = '';
+    if (details && details.techStack) {
+      compactTechHTML = `
+        <div class="project-tech-stack project-tech-compact">
+          ${details.techStack.slice(0, 4).map(tag => `<span class="project-tech-tag">${tag}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    let slidesBtnHTML = '';
+    if (details && details.presentation) {
+      const btnLabel = t('projects.slides', '📊 Presentazione');
+      slidesBtnHTML = `
+        <button type="button" class="btn-presentation btn-presentation-sm" data-pdf="${details.presentation}" data-title="${repo.name}">
+          <span>${btnLabel}</span>
+        </button>
+      `;
+    }
+
+    const card = document.createElement('article');
+    card.className = 'project-card reveal' + (immediateVisible ? ' visible' : '');
     card.innerHTML = `
       <div class="project-header">
-        <span class="project-icon">${icon}</span>
+        <span class="project-icon" aria-hidden="true">${icon}</span>
         <div class="project-links">
-          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub" title="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ${repo.name}" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/>
             </svg>
           </a>
@@ -250,21 +329,25 @@
         <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a>
       </h3>
       <p class="project-context" data-i18n="${contextKey}">${displayContext}</p>
-      <div class="project-meta">
-        ${repo.language ? `
-          <span class="project-lang">
-            <span class="project-lang-dot" style="background-color: ${langColor}"></span>
-            ${repo.language}
-          </span>
-        ` : ''}
-        ${repo.stargazers_count > 0 ? `
-          <span class="project-stars">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.751.751 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>
-            </svg>
-            ${repo.stargazers_count}
-          </span>
-        ` : ''}
+      ${compactTechHTML}
+      <div class="project-card-footer">
+        <div class="project-meta">
+          ${repo.language ? `
+            <span class="project-lang">
+              <span class="project-lang-dot" style="background-color: ${langColor}"></span>
+              ${repo.language}
+            </span>
+          ` : ''}
+          ${repo.stargazers_count > 0 ? `
+            <span class="project-stars">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.751.751 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>
+              </svg>
+              ${repo.stargazers_count}
+            </span>
+          ` : ''}
+        </div>
+        ${slidesBtnHTML}
       </div>
     `;
 
@@ -272,7 +355,7 @@
   }
 
   /* --- Render an expanded project card (Projects page) --- */
-  function createExpandedProjectCard(repo) {
+  function createExpandedProjectCard(repo, immediateVisible) {
     const icon = PROJECT_ICONS[repo.name] || '📁';
     const langColor = LANG_COLORS[repo.language] || '#ccc';
     const contextKey = `project.${repo.name}.context`;
@@ -281,21 +364,21 @@
     const details = PROJECT_DETAILS[repo.name];
     const lang = window.i18n ? window.i18n.getLang() : 'it';
 
-    const card = document.createElement('div');
-    card.className = 'project-card-expanded reveal';
+    const card = document.createElement('article');
+    card.className = 'project-card-expanded reveal' + (immediateVisible ? ' visible' : '');
 
     let techStackHTML = '';
     if (details && details.techStack) {
       techStackHTML = `
         <div class="project-tech-stack">
-          ${details.techStack.map(t => `<span class="project-tech-tag">${t}</span>`).join('')}
+          ${details.techStack.map(tag => `<span class="project-tech-tag">${tag}</span>`).join('')}
         </div>
       `;
     }
 
     let highlightsHTML = '';
     if (details && details.highlights) {
-      const items = details.highlights[lang] || details.highlights['en'];
+      const items = details.highlights[lang] || details.highlights.en;
       const title = lang === 'it' ? 'Punti chiave' : 'Key highlights';
       highlightsHTML = `
         <div class="project-highlights">
@@ -307,24 +390,38 @@
       `;
     }
 
-    /* Presentation button (only for projects with a PDF) */
-    let presentationHTML = '';
+    /* Presentation & GitHub action buttons */
+    let actionsHTML = '';
+    const codeLabel = t('projects.code', 'GitHub ↗');
     if (details && details.presentation) {
-      const btnLabel = lang === 'it' ? '📊 Vedi Presentazione' : '📊 View Presentation';
+      const btnLabel = t('projects.slidesFull', '📊 Vedi Presentazione');
       const basePath = isProjectsPage ? '../' : '';
-      presentationHTML = `
-        <button class="btn-presentation" data-pdf="${basePath}${details.presentation}" data-title="${repo.name}">
-          ${btnLabel}
-        </button>
+      actionsHTML = `
+        <div class="project-actions">
+          <button type="button" class="btn-presentation" data-pdf="${basePath}${details.presentation}" data-title="${repo.name}">
+            <span>${btnLabel}</span>
+          </button>
+          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="btn-project-code">
+            ${codeLabel}
+          </a>
+        </div>
+      `;
+    } else {
+      actionsHTML = `
+        <div class="project-actions">
+          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="btn-project-code">
+            ${codeLabel}
+          </a>
+        </div>
       `;
     }
 
     card.innerHTML = `
       <div class="project-header">
-        <span class="project-icon">${icon}</span>
+        <span class="project-icon" aria-hidden="true">${icon}</span>
         <div class="project-links">
-          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub" title="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ${repo.name}" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/>
             </svg>
           </a>
@@ -336,7 +433,7 @@
       <p class="project-context" data-i18n="${contextKey}">${displayContext}</p>
       ${techStackHTML}
       ${highlightsHTML}
-      ${presentationHTML}
+      ${actionsHTML}
       <div class="project-meta">
         ${repo.language ? `
           <span class="project-lang">
@@ -346,7 +443,7 @@
         ` : ''}
         ${repo.stargazers_count > 0 ? `
           <span class="project-stars">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.751.751 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>
             </svg>
             ${repo.stargazers_count}
@@ -359,83 +456,154 @@
   }
 
   /* --- Render projects --- */
-  function renderProjects(repos) {
+  function renderProjects(repos, immediateVisible) {
+    cachedRepos = repos;
     container.innerHTML = '';
 
-    /* Filter and sort by pinned order */
-    const pinnedRepos = PINNED_REPOS
-      .map(name => repos.find(r => r.name === name))
-      .filter(Boolean);
+    renderFilters(repos);
 
-    /* On Home, show only first 3; on Projects page, show all */
-    const reposToShow = isProjectsPage ? pinnedRepos : pinnedRepos.slice(0, 3);
+    const pinnedRepos = getPinnedRepos(repos);
+    const filteredRepos = isProjectsPage
+      ? pinnedRepos.filter(r => matchesFilter(r, currentFilter))
+      : pinnedRepos.slice(0, 3);
+
     const createCard = isProjectsPage ? createExpandedProjectCard : createProjectCard;
 
-    reposToShow.forEach(repo => {
-      container.appendChild(createCard(repo));
+    filteredRepos.forEach(repo => {
+      container.appendChild(createCard(repo, immediateVisible));
     });
 
-    /* Trigger reveal animation */
-    setTimeout(() => {
-      container.querySelectorAll('.reveal').forEach(el => {
-        el.classList.add('visible');
+    if (!immediateVisible) {
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.reveal').forEach(el => {
+          el.classList.add('visible');
+        });
       });
-    }, 100);
+    }
   }
 
-  /* --- Fetch from GitHub API --- */
+  /* --- Session cache helpers --- */
+  function loadSessionRepos() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (Date.now() - parsed.timestamp < CACHE_TTL_MS && Array.isArray(parsed.repos)) {
+        return parsed.repos;
+      }
+    } catch (_) {
+      /* Ignore storage errors */
+    }
+    return null;
+  }
+
+  function saveSessionRepos(repos) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(),
+        repos: repos
+      }));
+    } catch (_) {
+      /* Ignore storage errors */
+    }
+  }
+
+  /* --- Fetch from GitHub API (with memory + session caching) --- */
   async function fetchRepos() {
+    const sessionCached = loadSessionRepos();
+    if (sessionCached) {
+      renderProjects(sessionCached, false);
+      return;
+    }
+
     try {
       const response = await fetch('https://api.github.com/users/NicoFava/repos?per_page=30&sort=updated');
-      if (!response.ok) throw new Error('API error');
+      if (!response.ok) throw new Error('API error ' + response.status);
       const repos = await response.json();
-      renderProjects(repos);
+      saveSessionRepos(repos);
+      renderProjects(repos, false);
     } catch (err) {
       console.warn('GitHub API fetch failed, using fallback data:', err.message);
-      renderProjects(FALLBACK_DATA);
+      renderProjects(FALLBACK_DATA, false);
     }
+  }
+
+  /* --- Filter click delegation --- */
+  if (filterContainer) {
+    filterContainer.addEventListener('click', function (e) {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      const nextFilter = btn.getAttribute('data-filter');
+      if (nextFilter && nextFilter !== currentFilter) {
+        currentFilter = nextFilter;
+        renderProjects(cachedRepos || FALLBACK_DATA, true);
+      }
+    });
   }
 
   /* --- Init --- */
   document.addEventListener('DOMContentLoaded', fetchRepos);
 
-  /* --- PDF Presentation Modal --- */
+  /* --- PDF Presentation Modal (Desktop & Mobile friendly) --- */
+  function updatePdfModalLabels() {
+    const modal = document.getElementById('pdf-modal');
+    if (!modal) return;
+
+    const openTabBtn = modal.querySelector('.pdf-open-tab');
+    const downloadBtn = modal.querySelector('.pdf-download');
+    const closeBtn = modal.querySelector('.pdf-modal-close');
+
+    if (openTabBtn) openTabBtn.textContent = t('pdf.openTab', '↗ Nuova scheda');
+    if (downloadBtn) downloadBtn.textContent = t('pdf.download', '⬇ Scarica');
+    if (closeBtn) closeBtn.setAttribute('aria-label', t('pdf.close', 'Chiudi'));
+  }
+
   function createPdfModal() {
     if (document.getElementById('pdf-modal')) return;
 
     const modal = document.createElement('div');
     modal.id = 'pdf-modal';
     modal.className = 'pdf-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'pdf-modal-title');
     modal.innerHTML = `
       <div class="pdf-modal-backdrop"></div>
       <div class="pdf-modal-container">
         <div class="pdf-modal-header">
-          <h3 class="pdf-modal-title"></h3>
-          <button class="pdf-modal-close" aria-label="Close">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
+          <h3 class="pdf-modal-title" id="pdf-modal-title"></h3>
+          <div class="pdf-modal-controls">
+            <a class="pdf-modal-action pdf-open-tab" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <a class="pdf-modal-action pdf-download" href="#" download></a>
+            <button type="button" class="pdf-modal-close" aria-label="Close">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="pdf-modal-body">
-          <iframe class="pdf-modal-iframe" frameborder="0"></iframe>
+          <iframe class="pdf-modal-iframe" title="PDF Presentation"></iframe>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
+    updatePdfModalLabels();
 
-    /* Close handlers */
     const backdrop = modal.querySelector('.pdf-modal-backdrop');
     const closeBtn = modal.querySelector('.pdf-modal-close');
 
     function closeModal() {
       modal.classList.remove('active');
       document.body.style.overflow = '';
-      /* Clear iframe to stop any loading */
       setTimeout(() => {
-        modal.querySelector('.pdf-modal-iframe').src = '';
+        const iframe = modal.querySelector('.pdf-modal-iframe');
+        if (iframe) iframe.src = '';
       }, 300);
+      if (lastTriggerBtn && typeof lastTriggerBtn.focus === 'function') {
+        lastTriggerBtn.focus();
+      }
     }
 
     backdrop.addEventListener('click', closeModal);
@@ -447,16 +615,27 @@
     });
   }
 
-  function openPdfModal(pdfUrl, title) {
+  function openPdfModal(pdfUrl, title, triggerBtn) {
+    lastTriggerBtn = triggerBtn || null;
     createPdfModal();
+    updatePdfModalLabels();
+
     const modal = document.getElementById('pdf-modal');
     const iframe = modal.querySelector('.pdf-modal-iframe');
     const titleEl = modal.querySelector('.pdf-modal-title');
+    const openTabBtn = modal.querySelector('.pdf-open-tab');
+    const downloadBtn = modal.querySelector('.pdf-download');
+    const closeBtn = modal.querySelector('.pdf-modal-close');
 
+    const safeUrl = encodeURI(pdfUrl);
     titleEl.textContent = title.replace(/-/g, ' ');
-    iframe.src = pdfUrl;
+    iframe.src = safeUrl;
+    if (openTabBtn) openTabBtn.href = safeUrl;
+    if (downloadBtn) downloadBtn.href = safeUrl;
+
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
   }
 
   /* Delegate click events for presentation buttons */
@@ -464,32 +643,14 @@
     const btn = e.target.closest('.btn-presentation');
     if (btn) {
       e.preventDefault();
-      openPdfModal(btn.dataset.pdf, btn.dataset.title);
+      openPdfModal(btn.dataset.pdf, btn.dataset.title, btn);
     }
   });
 
-  /* --- Re-render on language change --- */
+  /* --- Re-render instantaneously from cachedRepos on language change --- */
   window.addEventListener('langchange', function () {
+    updatePdfModalLabels();
     if (!container) return;
-
-    if (isProjectsPage) {
-      /* Full re-render for expanded cards (highlights depend on language) */
-      fetchRepos();
-    } else {
-      /* Simple text replacement for compact cards */
-      const cards = container.querySelectorAll('.project-card');
-      cards.forEach(card => {
-        const contextEl = card.querySelector('.project-context');
-        if (contextEl) {
-          const key = contextEl.getAttribute('data-i18n');
-          if (key && window.i18n) {
-            const translated = window.i18n.t(key);
-            if (translated !== key) {
-              contextEl.textContent = translated;
-            }
-          }
-        }
-      });
-    }
+    renderProjects(cachedRepos || FALLBACK_DATA, true);
   });
 })();
