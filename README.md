@@ -1,38 +1,70 @@
 # NicoFava.github.io
 
-Personal portfolio and academic archive of **Nicolò Favagrossa** (Particle & Astroparticle Physics @ UniMi · R&D) — built with pure HTML5, CSS3 & Vanilla JavaScript.
+[![Live Site](https://img.shields.io/badge/Live-nicofava.github.io-38bdf8?style=flat-square&logo=githubpages&logoColor=white)](https://nicofava.github.io)
+[![Stack](https://img.shields.io/badge/Stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20Vanilla%20JS-1e242e?style=flat-square)](https://nicofava.github.io)
+[![Languages](https://img.shields.io/badge/i18n-IT%20%7C%20EN-e59a38?style=flat-square)](https://nicofava.github.io)
+[![LaTeX Archive](https://img.shields.io/badge/Archive-NicoFava%2FLatex-262d38?style=flat-square&logo=latex&logoColor=white)](https://github.com/NicoFava/Latex)
 
-## Live
-[https://nicofava.github.io](https://nicofava.github.io)
+<p align="center">
+  <a href="https://nicofava.github.io">
+    <img src="assets/img/og-preview.png" alt="Nicolò Favagrossa — Particle Physics & R&D Portfolio Preview" width="100%">
+  </a>
+</p>
 
-## Features
-- **"Lab Instrument" (Dark) + "Editorial Paper" (Light) dual theme** with persistent `localStorage` switch, millimeter coordinate grid, scientific typography (`IBM Plex Sans`, `IBM Plex Mono`, `Instrument Serif`), and clean monoline SVG icons
-- **Interactive JUNO Detector Event Display (`js/detector.js`)** in the Hero with simulated cosmic muon tracks, curved secondary trajectories, PMT hit flashes, and live telemetry
-- **11 Scientific Projects (`projects/`)** with 26 optimized real physics plots (`assets/img/previews/projects/`), an interactive **Figure Lightbox** multi-plot gallery, category filters, and in-site PDF access (presentations, thesis, and reports)
-- **Teaching, Course Notes & Lab Reports Hub (`teaching/`)** powered directly by [`NicoFava/Latex`](https://github.com/NicoFava/Latex) — 3 LaTeX course notes/problem sets (with professor credits, figure galleries & expandable syllabi), 10 expandable lab reports with experimental plot previews and instant search, plus a private tutoring section
-- **Unified In-Site PDF Viewer (`js/viewer.js`)** supporting local PDFs, live CORS Blob streaming from `NicoFava/Latex` (zero file duplication), and a **bilingual IT/EN CV modal** with inline language switcher
-- **Full IT / EN bilingual support (`js/i18n.js`)** with automatic browser detection, persistent preference, and dynamic `<title>` / `<meta>` updates
-- **Zero runtime dependencies** — no frameworks, no bundlers, instant static deployment on GitHub Pages
+Personal portfolio, research showcase, and academic LaTeX archive of **Nicolò Favagrossa** — Master's student in **Particle & Astroparticle Physics** at *Università degli Studi di Milano (UniMi)* and R&D Specialist. Built as a fast, zero-dependency static site deployed on GitHub Pages.
 
-## Structure
+---
+
+## Sections & Highlights
+
+- **Home ([`nicofava.github.io`](https://nicofava.github.io))**
+  - **Dual Theme**: *Lab Instrument* (Dark default — anthracite millimeter grid, Cherenkov cyan `#38bdf8` & amber `#e59a38`) + *Editorial Paper* (Light toggle in navbar, persisted in `localStorage`).
+  - **Interactive JUNO Event Display (`js/detector.js`)**: Canvas simulation of the JUNO Central Detector with cosmic muon tracks, curved secondary particles, PMT hit flashes, click-to-trigger events, and live telemetry.
+  - **Featured Projects**: *IceCube Neutrino Point-Source Analysis*, *Higgs Production Analysis (ATLAS)*, and *JUNO Cosmic Muon Flux Analysis (BSc Thesis)*.
+  - **Bilingual CV Modal (IT / EN)**: Open, switch language inline, or download directly from the Hero.
+- **Projects Catalog ([`/projects/`](https://nicofava.github.io/projects/))**
+  - **11 scientific & computational projects** (JUNO, IceCube, ATLAS Higgs & W±Zjj VBS, Pierre Auger, Geant4 Landau, Sr-90 Silicon Landau, EMCalo, SiTracker, Compton Monte Carlo) with **26 EXIF-free real physics plots**, category filters, live GitHub star counts (cached in `sessionStorage`), multi-figure **Lightbox**, and in-site PDF presentations.
+- **Teaching & LaTeX Archive ([`/teaching/`](https://nicofava.github.io/teaching/))**
+  - Directly powered by [`NicoFava/Latex`](https://github.com/NicoFava/Latex) via live CORS Blob streaming inside the site's PDF modal (zero file duplication).
+  - **3 Course Notes & Problem Sets** (*Istituzioni di Fisica Nucleare e Subnucleare* — Prof. Andreazza, *Interazioni Elettrodeboli* — Prof. Francesco Ragusa, *Esercizi svolti*) with figure galleries and expandable syllabi.
+  - **10 Expandable Lab Reports** with experimental plot previews, category filters, and live search, plus a **Private Tutoring** section for Mathematics & Physics.
+- **Full IT / EN Support (`js/i18n.js`)**: Browser-language detection, persistent switcher, and synchronized page `<title>` / `<meta>` tags.
+
+---
+
+## Repository Structure
+
 ```text
-├── index.html                  # Home (Hero + Event Display, About, Journey, Skills, Featured Projects, Teaching Teaser, Contact)
+├── index.html                  # Home (Hero + JUNO Event Display, About, Journey, Skills, Featured, Teaching Teaser, Contact)
 ├── 404.html                    # Custom bilingual 404 page
-├── projects/index.html         # 11-project filterable catalog with plot previews, lightbox & PDFs
-├── teaching/index.html         # Course notes, 10 expandable lab reports & private tutoring
+├── projects/index.html         # 11-project filterable catalog with 26 plot previews, Figure Lightbox & PDFs
+├── teaching/index.html         # 3 LaTeX course notes, 10 expandable lab reports & private tutoring
 ├── blog/index.html             # Notes & articles page (in preparation)
 ├── css/
 │   └── style.css               # Dual-theme Lab Instrument / Editorial Paper design system
 ├── js/
-│   ├── i18n.js                 # Internationalization (IT / EN)
-│   ├── viewer.js               # Unified in-site PDF modal (local + NicoFava/Latex + CV IT/EN) & Figure Lightbox
-│   ├── detector.js             # Interactive JUNO cosmic muon Event Display canvas
-│   ├── projects.js             # 11-project catalog, GitHub star hydration & category filters
-│   ├── teaching.js             # 3 course notes & 10 expandable lab reports with search/filters
-│   └── main.js                 # Theme toggle, navigation, ARIA tabs, copy-email & scroll UI
+│   ├── i18n.js                 # Bilingual IT / EN dictionary & DOM updater
+│   ├── viewer.js               # Unified in-site PDF viewer (local + NicoFava/Latex + CV IT/EN) & Figure Lightbox
+│   ├── detector.js             # Interactive JUNO Central Detector Event Display canvas
+│   ├── projects.js             # 11-project catalog, GitHub star cache & filters
+│   ├── teaching.js             # Course notes & 10 lab reports with search/filters
+│   └── main.js                 # Theme toggle, ARIA tabs, smooth navigation, copy-email & scroll UI
 └── assets/
     ├── img/
-    │   ├── previews/           # EXIF-free optimized plots & diagrams for Projects & Teaching
-    │   └── ...                 # Profile photo, PNG favicons & Open Graph card
-    └── docs/                   # Bilingual CVs (IT/EN) & local presentation PDFs
+    │   ├── previews/           # EXIF-free optimized plots & diagrams for Projects (26) & Teaching (13)
+    │   ├── og-preview.png      # Open Graph / social preview card (1200×630, center-safe for mobile crops)
+    │   └── ...                 # Profile photo & PNG favicons
+    └── docs/                   # Bilingual CVs (IT / EN) & local presentation PDFs
 ```
+
+---
+
+## Local Preview
+
+No build step or dependencies required — serve the root directory with any static HTTP server:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
