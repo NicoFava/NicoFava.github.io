@@ -1,28 +1,29 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0e17">
+  <meta name="theme-color" content="#0b0c0e">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
 
   <!-- SEO -->
-  <title>Nicolò Favagrossa — Particle Physics & R&D</title>
-  <meta name="description" content="Studente magistrale in Fisica delle Particelle e Astroparticelle all'Università degli Studi di Milano. Portfolio, progetti scientifici, analisi dati e R&D.">
-  <meta name="keywords" content="Nicolò Favagrossa, Physics, Particle Physics, JUNO, ATLAS, IceCube, Auger, ROOT, C++, Python, R&D, Portfolio">
+  <title>Nicolò Favagrossa — Fisica delle Particelle &amp; R&amp;D</title>
+  <meta name="description" content="Laureando magistrale in Fisica delle Particelle e Astroparticelle all'Università degli Studi di Milano. Analisi dati JUNO/ATLAS, simulazioni Geant4, R&D e materiale didattico.">
+  <meta name="keywords" content="Nicolò Favagrossa, Physics, Particle Physics, JUNO, ATLAS, IceCube, Auger, Geant4, ROOT, C++, Python, R&D, Portfolio">
   <meta name="author" content="Nicolò Favagrossa">
   <link rel="canonical" href="https://nicofava.github.io/">
 
   <!-- Open Graph / Social Preview -->
-  <meta property="og:title" content="Nicolò Favagrossa — Particle Physics & R&D">
-  <meta property="og:description" content="Master's student in Particle & Astroparticle Physics @ UniMi. Bridging fundamental detector research (JUNO) with hands-on R&D.">
+  <meta property="og:title" content="Nicolò Favagrossa — Particle Physics &amp; R&amp;D">
+  <meta property="og:description" content="Master's student in Particle &amp; Astroparticle Physics @ UniMi. Detector data analysis (JUNO, ATLAS), Geant4 simulations, R&amp;D, and LaTeX teaching notes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nicofava.github.io/">
   <meta property="og:image" content="https://nicofava.github.io/assets/img/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nicolò Favagrossa — Particle Physics & R&D">
-  <meta name="twitter:description" content="Master's student in Particle & Astroparticle Physics @ UniMi. Portfolio, projects & R&D.">
+  <meta name="twitter:title" content="Nicolò Favagrossa — Particle Physics &amp; R&amp;D">
+  <meta name="twitter:description" content="Master's student in Particle &amp; Astroparticle Physics @ UniMi. Portfolio, Geant4 simulations, R&amp;D &amp; Teaching.">
   <meta name="twitter:image" content="https://nicofava.github.io/assets/img/og-preview.png">
 
   <!-- Favicons -->
@@ -33,36 +34,46 @@
   <!-- Google Fonts (Non-blocking preconnect) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-page="home">
 
   <a href="#main-content" class="skip-link" data-i18n="nav.skip">Vai al contenuto principale</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ==================== PARTICLE CANVAS ==================== -->
-  <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
   <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar" id="navbar" aria-label="Main navigation">
     <div class="container">
-      <a href="./" class="nav-logo">N<span>.</span>F</a>
+      <a href="./" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"></span>
+        N<span>.</span>FAVAGROSSA
+      </a>
 
       <div class="nav-links" id="nav-links">
         <a href="#about" data-i18n="nav.about">Chi sono</a>
         <a href="#experience" data-i18n="nav.experience">Percorso</a>
         <a href="#skills" data-i18n="nav.skills">Competenze</a>
-        <a href="#projects" data-i18n="nav.projects">Progetti</a>
+        <a href="projects/" data-i18n="nav.projects">Progetti</a>
         <a href="teaching/" data-i18n="nav.teaching">Teaching</a>
-        <a href="blog/" data-i18n="nav.blog">Blog</a>
         <a href="#contact" data-i18n="nav.contact">Contatti</a>
 
-        <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" data-lang="it" class="active" aria-pressed="true">IT</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <div class="nav-controls">
+          <div class="lang-toggle" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="it" class="active" aria-pressed="true">IT</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema chiaro/scuro" title="Cambia tema chiaro/scuro" data-i18n-aria="nav.themeToggle">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -74,122 +85,178 @@
     </div>
   </nav>
 
-  <!-- Mobile overlay -->
   <div class="nav-overlay" id="nav-overlay"></div>
 
   <main id="main-content">
     <!-- ==================== HERO ==================== -->
     <section id="hero">
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge" data-i18n="hero.badge">⚛️ Fisica delle Particelle &amp; R&amp;D · Milano</div>
-          <p class="hero-greeting" data-i18n="hero.greeting">Ciao, mi chiamo</p>
-          <h1 class="hero-name">
-            <span data-i18n="hero.name">Nicolò Favagrossa</span><br>
-            <span class="highlight">Particle Physics &amp; R&amp;D</span>
-          </h1>
-          <p class="hero-tagline" data-i18n="hero.tagline">
-            Studente magistrale in Fisica delle Particelle &amp; Astroparticelle. Unisco il rigore della ricerca fondamentale con l'approccio pratico del mondo R&amp;D.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">
-              Scopri i miei progetti
-            </a>
-            <a href="assets/docs/cv-favagrossa.pdf" class="btn btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta.cv">
-              📄 Scarica CV
-            </a>
-            <div class="hero-quick-links">
-              <a href="https://github.com/NicoFava" target="_blank" rel="noopener noreferrer" class="hero-icon-link" aria-label="GitHub" title="GitHub">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/>
-                </svg>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-meta-line">
+              <span class="hero-meta-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.meta">Fisica delle Particelle · R&amp;D · Milano</span>
+            </div>
+
+            <h1 class="hero-name">
+              Nicolò Favagrossa
+              <span class="hero-role" data-i18n="hero.role">Fisica Sperimentale &amp; R&amp;D</span>
+            </h1>
+
+            <p class="hero-tagline" data-i18n="hero.tagline">
+              Laureando magistrale in Fisica delle Particelle e Astroparticelle all'Università degli Studi di Milano. Lavoro tra analisi dati per rivelatori (JUNO, ATLAS), simulazioni Geant4 e laboratorio R&amp;D.
+            </p>
+
+            <div class="hero-cta">
+              <a href="projects/" class="btn btn-primary" data-i18n="hero.cta.projects">Esplora i progetti</a>
+              <a href="teaching/" class="btn btn-outline" data-i18n="hero.cta.teaching">Teaching &amp; Appunti</a>
+
+              <!-- Bilingual CV Split Button (opens directly inside in-site PDF viewer) -->
+              <div class="cv-btn-group" role="group" aria-label="Curriculum Vitae IT / EN">
+                <button type="button" class="cv-btn-main" data-open-cv="auto">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span data-i18n="hero.cta.cv">Curriculum Vitae</span>
+                </button>
+                <button type="button" class="cv-lang-btn active" data-open-cv="it" title="CV Italiano">IT</button>
+                <button type="button" class="cv-lang-btn" data-open-cv="en" title="CV English">EN</button>
+              </div>
+            </div>
+
+            <div class="hero-links-row">
+              <a href="https://github.com/NicoFava" target="_blank" rel="noopener noreferrer" class="hero-text-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                GitHub / NicoFava
               </a>
-              <a href="https://www.linkedin.com/in/nicolo-favagrossa/" target="_blank" rel="noopener noreferrer" class="hero-icon-link" aria-label="LinkedIn" title="LinkedIn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
+              <a href="https://www.linkedin.com/in/nicolo-favagrossa/" target="_blank" rel="noopener noreferrer" class="hero-text-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
               </a>
-              <a href="mailto:nicolo.favagrossa@gmail.com" class="hero-icon-link" aria-label="Email" title="nicolo.favagrossa@gmail.com">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
+              <a href="mailto:nicolo.favagrossa@gmail.com" class="hero-text-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                nicolo.favagrossa@gmail.com
               </a>
+            </div>
+          </div>
+
+          <!-- Interactive Detector Event Display -->
+          <div class="detector-panel" aria-label="JUNO Detector Event Display">
+            <div class="detector-panel-header">
+              <span data-i18n="hero.detector.title">EVENT DISPLAY · JUNO CD</span>
+              <span class="detector-status">
+                <span class="detector-status-dot" aria-hidden="true"></span>
+                <span data-i18n="hero.detector.live">COSMIC μ⁻</span>
+              </span>
+            </div>
+            <div class="detector-canvas-wrap">
+              <canvas id="detector-canvas"></canvas>
+              <div class="detector-hint" data-i18n="hero.detector.hint">Clicca per simulare un muone</div>
+            </div>
+            <div class="detector-telemetry">
+              <div class="telemetry-cell">
+                <div class="telemetry-label" data-i18n="hero.detector.tel1">Energia μ</div>
+                <div class="telemetry-value accent" id="tel-energy">142.4 GeV</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-label" data-i18n="hero.detector.tel2">Zenit</div>
+                <div class="telemetry-value" id="tel-angle">θ = 24°</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-label" data-i18n="hero.detector.tel3">Segnale PMT</div>
+                <div class="telemetry-value" id="tel-pmt">3,420 PE</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-      <a href="#about" class="hero-scroll-cue" aria-label="Scroll down">
-        <span data-i18n="hero.scroll">Scorri</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </a>
     </section>
 
     <!-- ==================== ABOUT ==================== -->
-    <section id="about">
+    <section id="about" class="section-band">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="about.title">Chi sono</h2>
-        <p class="section-subtitle reveal" data-i18n="about.subtitle">Un ponte tra l'accademia e l'industria</p>
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="about.kicker">01 // Profilo</div>
+            <h2 class="section-title" data-i18n="about.title">Chi sono</h2>
+            <p class="section-subtitle" data-i18n="about.subtitle">Ricerca sperimentale, calcolo scientifico e laboratorio</p>
+          </div>
+        </div>
 
         <div class="about-grid">
           <div class="about-text">
             <p class="reveal" data-i18n="about.p1">
-              Sono uno studente magistrale in Fisica (indirizzo <strong>Particelle Elementari e Astroparticelle</strong>) all'Università degli Studi di Milano. Il mio percorso si divide tra la <strong>ricerca fondamentale</strong> — in particolare l'analisi dati dei muoni cosmici per l'esperimento JUNO — e l'<strong>esperienza pratica</strong> maturata in oltre due anni come Tecnico di Laboratorio R&amp;D Junior in una startup del settore energetico.
+              Studio Fisica Magistrale (indirizzo <strong>Particelle Elementari e Astroparticelle</strong>) all'Università degli Studi di Milano. Ho lavorato sui primi dati dei muoni cosmici dell'esperimento <strong>JUNO</strong> e, in parallelo agli studi, ho maturato oltre due anni di esperienza in laboratorio come <strong>Tecnico R&amp;D Junior</strong> in una startup del settore energetico.
             </p>
             <p class="reveal" data-i18n="about.p2">
-              Mi piace "sporcarmi le mani" sia con il codice che in laboratorio: cerco costantemente di unire il <strong>rigore analitico</strong> del mondo accademico con la <strong>concretezza e il problem-solving</strong> tipici delle startup. Nel tempo libero apprezzo i Lego, i videogiochi e i documentari spaziali.
+              Mi trovo a mio agio tanto davanti al terminale quanto al banco sperimentale: mi piace passare dal modello teorico alla misura reale, sviluppando strumenti di analisi in <strong>C++, ROOT, Geant4 e Python</strong>. Fuori dal laboratorio amo nuotare, costruisco set Lego, gioco ai videogiochi, mi tengo aggiornato sulle ultime novità del mondo tech e ultimamente mi sono appassionato anche alla finanza personale.
             </p>
           </div>
 
-          <div class="about-photo">
-            <div class="about-photo-wrapper reveal">
-              <img src="assets/img/profile.jpg" alt="Nicolò Favagrossa" width="260" height="260" loading="lazy" decoding="async">
+          <div class="about-photo reveal">
+            <div class="about-photo-frame">
+              <div class="about-photo-wrapper">
+                <img src="assets/img/profile.jpg" alt="Nicolò Favagrossa" width="260" height="260" loading="lazy" decoding="async">
+              </div>
+              <div class="about-photo-caption">
+                <span data-i18n="about.photo.loc">MILANO · UNIMI</span>
+                <span>45.46°N 9.19°E</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="about-highlights">
           <div class="highlight-card reveal">
-            <div class="icon" aria-hidden="true">🔬</div>
-            <div class="number" data-i18n="about.highlight1.number">2+</div>
-            <div class="label" data-i18n="about.highlight1.label">Anni in R&amp;D</div>
+            <div class="highlight-top">
+              <span data-i18n="about.highlight1.kicker">INDUSTRIA</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+            </div>
+            <div class="number" data-i18n="about.highlight1.number">2+ anni</div>
+            <div class="label" data-i18n="about.highlight1.label">Laboratorio R&amp;D · Kilometro Rosso</div>
           </div>
-          <div class="highlight-card reveal juno-clickable" id="juno-card">
-            <div class="icon" aria-hidden="true">🌍</div>
-            <div class="number" data-i18n="about.highlight2.number">JUNO</div>
-            <div class="label" data-i18n="about.highlight2.label">Esperimento</div>
-          </div>
+
           <div class="highlight-card reveal">
-            <div class="icon" aria-hidden="true">🎓</div>
+            <div class="highlight-top">
+              <span data-i18n="about.highlight2.kicker">RICERCA</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+            <div class="number" data-i18n="about.highlight2.number">JUNO</div>
+            <div class="label" data-i18n="about.highlight2.label">Tesi sui muoni cosmici (C++/ROOT)</div>
+          </div>
+
+          <div class="highlight-card reveal">
+            <div class="highlight-top">
+              <span data-i18n="about.highlight3.kicker">FORMAZIONE</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
             <div class="number" data-i18n="about.highlight3.number">UniMi</div>
-            <div class="label" data-i18n="about.highlight3.label">Magistrale</div>
+            <div class="label" data-i18n="about.highlight3.label">Magistrale in Fisica (BSc 105/110)</div>
           </div>
         </div>
-
-        <!-- JUNO Mini-Game (expands inline below cards without breaking the 3-column grid) -->
-        <div class="juno-game-wrapper" id="juno-game-wrapper"></div>
       </div>
     </section>
 
     <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
     <section id="experience">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="exp.title">Percorso</h2>
-        <p class="section-subtitle reveal" data-i18n="exp.subtitle">Il mio percorso tra accademia e industria</p>
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="exp.kicker">02 // Percorso</div>
+            <h2 class="section-title" data-i18n="exp.title">Esperienze e Formazione</h2>
+            <p class="section-subtitle" data-i18n="exp.subtitle">Attività professionale in laboratorio R&amp;D e percorso universitario</p>
+          </div>
+        </div>
 
-        <!-- Tab Toggle -->
         <div class="tab-toggle reveal" id="exp-tabs" role="tablist" aria-label="Percorso professionale e accademico">
-          <button type="button" role="tab" id="tab-experience" class="active" data-tab="experience" aria-selected="true" aria-controls="panel-experience" tabindex="0" data-i18n="exp.tab.experience">💼 Esperienze</button>
-          <button type="button" role="tab" id="tab-education" data-tab="education" aria-selected="false" aria-controls="panel-education" tabindex="-1" data-i18n="exp.tab.education">🎓 Istruzione</button>
+          <button type="button" role="tab" id="tab-experience" class="active" data-tab="experience" aria-selected="true" aria-controls="panel-experience" tabindex="0" data-i18n="exp.tab.experience">Esperienze</button>
+          <button type="button" role="tab" id="tab-education" data-tab="education" aria-selected="false" aria-controls="panel-education" tabindex="-1" data-i18n="exp.tab.education">Istruzione</button>
         </div>
 
         <!-- Experience Panel -->
         <div class="timeline-panel active" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience">
           <div class="timeline">
-            <!-- Work Entry 1: Junior R&D Lab Technician -->
             <div class="timeline-item reveal">
               <div class="timeline-dot"></div>
               <div class="timeline-card">
@@ -197,12 +264,11 @@
                 <h3 class="timeline-title" data-i18n="exp.work1.title">Tecnico di Laboratorio R&amp;D Junior</h3>
                 <p class="timeline-org" data-i18n="exp.work1.org">Prometheus S.p.A. — Kilometro Rosso, Bergamo</p>
                 <p class="timeline-desc" data-i18n="exp.work1.desc">
-                  Progettazione e implementazione di campagne sperimentali basate su modelli teorici. Sviluppo di strumenti di analisi dati e modelli numerici (Python, C++) per la validazione di fenomeni fisici e calibrazione di sensori. Interfaccia tecnica tra R&amp;D, partner accademici e investitori tramite redazione di report scientifici.
+                  Progettazione ed esecuzione di campagne sperimentali a partire da modelli teorici. Sviluppo di strumenti di analisi dati e modelli numerici (Python, C++) per validare fenomeni fisici e calibrare sensori, con redazione di report scientifici a supporto del dialogo tecnico con partner accademici e investitori.
                 </p>
               </div>
             </div>
 
-            <!-- Work Entry 2: Junior R&D Assistant Technician -->
             <div class="timeline-item reveal">
               <div class="timeline-dot"></div>
               <div class="timeline-card">
@@ -210,7 +276,7 @@
                 <h3 class="timeline-title" data-i18n="exp.work2.title">Assistente Tecnico R&amp;D Junior</h3>
                 <p class="timeline-org" data-i18n="exp.work2.org">Prometheus S.p.A. — Kilometro Rosso, Bergamo</p>
                 <p class="timeline-desc" data-i18n="exp.work2.desc">
-                  Supporto operativo allo scale-up: transizione dai setup prototipali della fase early-stage all'infrastruttura R&amp;D presso il Kilometro Rosso. Gestione operativa del laboratorio: approntamento della strumentazione di misura, preparazione di campioni e soluzioni, e ottimizzazione della logistica dei materiali. Collaborazione con Senior Nuclear Engineers per la configurazione di strumentazione nucleare.
+                  Supporto operativo alla transizione dai primi setup prototipali all'infrastruttura R&amp;D presso il Kilometro Rosso. Gestione quotidiana del laboratorio — preparazione di strumentazione di misura, campioni, soluzioni e materiali — e collaborazione con ingegneri nucleari senior nella configurazione di rivelatori e strumentazione nucleare.
                 </p>
               </div>
             </div>
@@ -220,7 +286,6 @@
         <!-- Education Panel -->
         <div class="timeline-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" hidden>
           <div class="timeline">
-            <!-- Education Entry 1: Master's -->
             <div class="timeline-item reveal">
               <div class="timeline-dot"></div>
               <div class="timeline-card">
@@ -228,12 +293,11 @@
                 <h3 class="timeline-title" data-i18n="exp.edu1.title">Laurea Magistrale in Fisica</h3>
                 <p class="timeline-org" data-i18n="exp.edu1.org">Università degli Studi di Milano — Particelle e Astroparticelle</p>
                 <p class="timeline-desc" data-i18n="exp.edu1.desc">
-                  Percorso magistrale con focus su fisica delle alte energie, rivelatori di particelle e analisi dati avanzata. Tesi sull'analisi dei muoni cosmici per l'esperimento JUNO.
+                  Percorso specialistico in fisica delle alte energie, fisica dei rivelatori (calorimetri elettromagnetici, tracciatori al silicio e simulazioni Geant4) e analisi statistica dei dati sperimentali.
                 </p>
               </div>
             </div>
 
-            <!-- Education Entry 2: Bachelor's -->
             <div class="timeline-item reveal">
               <div class="timeline-dot"></div>
               <div class="timeline-card">
@@ -241,7 +305,7 @@
                 <h3 class="timeline-title" data-i18n="exp.edu2.title">Laurea Triennale in Fisica</h3>
                 <p class="timeline-org" data-i18n="exp.edu2.org">Università degli Studi di Milano — Voto: 105/110</p>
                 <p class="timeline-desc" data-i18n="exp.edu2.desc">
-                  Tesi: analisi indipendente dei muoni cosmici dai primi dati grezzi del rivelatore JUNO, sviluppata in C++/ROOT. Sviluppo di un metodo di analisi dati indipendente con benchmarking rispetto agli algoritmi ufficiali della collaborazione JUNO.
+                  Tesi sperimentale sulla collaborazione internazionale JUNO: sviluppo in C++/ROOT di una pipeline indipendente per l'identificazione dei muoni cosmici dai primi dati grezzi della fase di riempimento, confrontata con gli algoritmi ufficiali.
                 </p>
               </div>
             </div>
@@ -251,52 +315,60 @@
     </section>
 
     <!-- ==================== SKILLS ==================== -->
-    <section id="skills">
+    <section id="skills" class="section-band">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="skills.title">Competenze Tecniche</h2>
-        <p class="section-subtitle reveal" data-i18n="skills.subtitle">Strumenti e tecnologie che utilizzo quotidianamente</p>
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="skills.kicker">03 // Competenze</div>
+            <h2 class="section-title" data-i18n="skills.title">Strumenti e Tecnologie</h2>
+            <p class="section-subtitle" data-i18n="skills.subtitle">Linguaggi, framework di simulazione e strumentazione di laboratorio</p>
+          </div>
+        </div>
 
         <div class="skills-grid">
-          <!-- Programming -->
           <div class="skill-category reveal">
-            <h3 class="skill-category-title" data-i18n="skills.cat1">
-              <span class="icon">💻</span> Programmazione
+            <h3 class="skill-category-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span data-i18n="skills.cat1">Programmazione &amp; Simulazione</span>
             </h3>
             <div class="skill-tags">
               <span class="skill-tag">C++</span>
               <span class="skill-tag">Python</span>
+              <span class="skill-tag">Geant4</span>
               <span class="skill-tag">CERN ROOT</span>
               <span class="skill-tag">PyROOT</span>
+              <span class="skill-tag">MadGraph5 / Pythia8</span>
               <span class="skill-tag">Bash</span>
-              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Git / Docker</span>
               <span class="skill-tag">LaTeX</span>
             </div>
           </div>
 
-          <!-- Data Analysis -->
           <div class="skill-category reveal">
-            <h3 class="skill-category-title" data-i18n="skills.cat2">
-              <span class="icon">📊</span> Analisi Dati
+            <h3 class="skill-category-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span data-i18n="skills.cat2">Analisi Dati &amp; Statistica</span>
             </h3>
             <div class="skill-tags">
               <span class="skill-tag">Monte Carlo</span>
               <span class="skill-tag">Likelihood Fit</span>
-              <span class="skill-tag">NumPy</span>
-              <span class="skill-tag">Matplotlib</span>
-              <span class="skill-tag">Jupyter</span>
+              <span class="skill-tag">Langaus / SciPy</span>
+              <span class="skill-tag">NumPy / Matplotlib</span>
+              <span class="skill-tag">SkyLLH / HEALPix</span>
               <span class="skill-tag" data-i18n="skills.tag.stat">Analisi Statistica</span>
             </div>
           </div>
 
-          <!-- Lab & Hardware -->
           <div class="skill-category reveal">
-            <h3 class="skill-category-title" data-i18n="skills.cat3">
-              <span class="icon">🔬</span> Lab &amp; Hardware
+            <h3 class="skill-category-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+              <span data-i18n="skills.cat3">Laboratorio &amp; Hardware</span>
             </h3>
             <div class="skill-tags">
               <span class="skill-tag">Linux</span>
-              <span class="skill-tag" data-i18n="skills.tag.detectors">Rivelatori</span>
-              <span class="skill-tag" data-i18n="skills.tag.electronics">Elettronica</span>
+              <span class="skill-tag">ORTEC MCA</span>
+              <span class="skill-tag" data-i18n="skills.tag.detectors">Rivelatori (PMT, Si)</span>
+              <span class="skill-tag" data-i18n="skills.tag.electronics">Elettronica &amp; DAQ</span>
               <span class="skill-tag" data-i18n="skills.tag.calibration">Calibrazione Sensori</span>
               <span class="skill-tag" data-i18n="skills.tag.setups">Setup Sperimentali</span>
             </div>
@@ -305,20 +377,61 @@
       </div>
     </section>
 
-    <!-- ==================== PROJECTS ==================== -->
+    <!-- ==================== FEATURED PROJECTS ==================== -->
     <section id="projects">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="projects.title">Progetti in Evidenza</h2>
-        <p class="section-subtitle reveal" data-i18n="projects.subtitle">
-          I miei progetti principali — dalla fisica delle particelle alla simulazione Monte Carlo
-        </p>
-
-        <div class="projects-grid" id="projects-container">
-          <!-- Populated dynamically by projects.js (preview mode: 3 cards) -->
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="projects.kicker">04 // Portfolio Scientifico</div>
+            <h2 class="section-title" data-i18n="projects.title">Progetti in Evidenza</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Analisi dati sperimentali, simulazioni Geant4 e studi di fisica delle particelle con plot e presentazioni
+            </p>
+          </div>
+          <a href="projects/" class="btn btn-outline" data-i18n="projects.viewAll">Esplora tutti gli 11 progetti</a>
         </div>
 
-        <div class="view-all-wrapper reveal">
-          <a href="projects/" class="btn btn-outline" data-i18n="projects.viewAll">Esplora tutti i progetti →</a>
+        <div class="projects-grid" id="projects-container">
+          <!-- Populated dynamically by projects.js (3 featured cards with plot previews) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TEACHING TEASER ==================== -->
+    <section id="teaching-preview" class="section-band">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="homeTeach.kicker">05 // Teaching &amp; Archivio LaTeX</div>
+            <h2 class="section-title" data-i18n="homeTeach.title">Appunti, Relazioni e Didattica</h2>
+            <p class="section-subtitle" data-i18n="homeTeach.subtitle">
+              Tutto il materiale accademico curato in NicoFava/Latex, consultabile direttamente in PDF sul sito
+            </p>
+          </div>
+          <a href="teaching/" class="btn btn-primary" data-i18n="homeTeach.cta">Apri la sezione Teaching</a>
+        </div>
+
+        <div class="teaching-teaser-grid">
+          <a href="teaching/#notes" class="teaser-card reveal">
+            <span class="teaser-card-kicker" data-i18n="homeTeach.c1.kicker">CORSI MAGISTRALI &amp; TRIENNALE</span>
+            <h3 data-i18n="homeTeach.c1.title">Appunti in LaTeX &amp; Esercizi</h3>
+            <p data-i18n="homeTeach.c1.desc">Appunti completi di Istituzioni di Fisica Nucleare e Subnucleare (Prof. Andreazza), Interazioni Elettrodeboli (Prof. Ragusa) ed esercizi svolti.</p>
+            <span class="teaser-card-foot" data-i18n="homeTeach.c1.link">Sfoglia gli appunti →</span>
+          </a>
+
+          <a href="teaching/#labs" class="teaser-card reveal">
+            <span class="teaser-card-kicker" data-i18n="homeTeach.c2.kicker">10 ESPERIMENTI CON PLOT</span>
+            <h3 data-i18n="homeTeach.c2.title">Archivio Relazioni di Laboratorio</h3>
+            <p data-i18n="homeTeach.c2.desc">Dall'Effetto Compton e dalla vita media dei muoni a Millikan, Michelson, ottica ed elettronica: ogni relazione include anteprima grafica e PDF.</p>
+            <span class="teaser-card-foot" data-i18n="homeTeach.c2.link">Esplora le relazioni →</span>
+          </a>
+
+          <a href="teaching/#tutoring" class="teaser-card reveal">
+            <span class="teaser-card-kicker" data-i18n="homeTeach.c3.kicker">MATEMATICA &amp; FISICA</span>
+            <h3 data-i18n="homeTeach.c3.title">Lezioni Private &amp; Preparazione TOLC</h3>
+            <p data-i18n="homeTeach.c3.desc">Supporto mirato per studenti delle superiori, recupero debiti e test universitari, online con lavagna condivisa o in presenza.</p>
+            <span class="teaser-card-foot" data-i18n="homeTeach.c3.link">Scopri il metodo →</span>
+          </a>
         </div>
       </div>
     </section>
@@ -326,15 +439,21 @@
     <!-- ==================== CONTACT ==================== -->
     <section id="contact">
       <div class="container">
-        <h2 class="section-title reveal" data-i18n="contact.title">Contatti</h2>
-        <p class="section-subtitle reveal" data-i18n="contact.subtitle">
-          Scrivimi per collaborazioni, opportunità o anche solo per una chiacchierata su fisica e codice!
-        </p>
+        <div class="section-head reveal">
+          <div>
+            <div class="section-kicker" data-i18n="contact.kicker">06 // Contatti</div>
+            <h2 class="section-title" data-i18n="contact.title">Mettiamoci in contatto</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">
+              Per collaborazioni, opportunità in ricerca o R&amp;D, o informazioni su appunti e lezioni private, scrivimi direttamente.
+            </p>
+          </div>
+        </div>
 
         <div class="contact-grid">
-          <!-- Personal Email -->
           <a href="mailto:nicolo.favagrossa@gmail.com" class="contact-card reveal" id="contact-email">
-            <div class="contact-icon" aria-hidden="true">✉️</div>
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
             <div class="contact-info">
               <div class="contact-label" data-i18n="contact.email">Email Personale</div>
               <div class="contact-value">nicolo.favagrossa@gmail.com</div>
@@ -342,9 +461,10 @@
             <button type="button" class="copy-email-btn" data-email="nicolo.favagrossa@gmail.com" data-i18n="contact.copy">Copia</button>
           </a>
 
-          <!-- University Email -->
           <a href="mailto:nicolo.favagrossa@studenti.unimi.it" class="contact-card reveal" id="contact-email-uni">
-            <div class="contact-icon" aria-hidden="true">🎓</div>
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
             <div class="contact-info">
               <div class="contact-label" data-i18n="contact.email.uni">Email Istituzionale</div>
               <div class="contact-value">nicolo.favagrossa@studenti.unimi.it</div>
@@ -352,21 +472,23 @@
             <button type="button" class="copy-email-btn" data-email="nicolo.favagrossa@studenti.unimi.it" data-i18n="contact.copy">Copia</button>
           </a>
 
-          <!-- LinkedIn -->
           <a href="https://www.linkedin.com/in/nicolo-favagrossa/" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-linkedin">
-            <div class="contact-icon" aria-hidden="true">💼</div>
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
             <div class="contact-info">
               <div class="contact-label" data-i18n="contact.linkedin">LinkedIn</div>
               <div class="contact-value">in/nicolo-favagrossa</div>
             </div>
           </a>
 
-          <!-- GitHub -->
           <a href="https://github.com/NicoFava" target="_blank" rel="noopener noreferrer" class="contact-card reveal" id="contact-github">
-            <div class="contact-icon" aria-hidden="true">🐙</div>
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            </div>
             <div class="contact-info">
               <div class="contact-label" data-i18n="contact.github">GitHub</div>
-              <div class="contact-value">NicoFava</div>
+              <div class="contact-value">github.com/NicoFava</div>
             </div>
           </a>
         </div>
@@ -378,37 +500,30 @@
   <footer class="footer">
     <div class="container">
       <p class="footer-text">
-        © <span id="current-year">2026</span> Nicolò Favagrossa —
-        <span data-i18n="footer.made">Fatto con</span> ☕ <span data-i18n="footer.and">e</span> ⚛️
+        © <span id="current-year">2026</span> Nicolò Favagrossa · <span data-i18n="footer.meta">Milano · Fisica delle Particelle &amp; R&amp;D</span>
       </p>
       <div class="footer-socials">
-        <a href="https://github.com/NicoFava" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/>
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/nicolo-favagrossa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
-        </a>
+        <a href="projects/" data-i18n="nav.projects">Progetti</a>
+        <a href="teaching/" data-i18n="nav.teaching">Teaching</a>
+        <a href="https://github.com/NicoFava" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/nicolo-favagrossa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </footer>
 
   <!-- Floating Back-to-Top -->
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Torna su" title="Torna su" data-i18n-aria="nav.backToTop">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>
 
   <!-- ==================== SCRIPTS ==================== -->
-  <script src="js/particles.js?v=3"></script>
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/projects.js?v=3"></script>
-  <script src="js/game.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/viewer.js?v=4"></script>
+  <script src="js/detector.js?v=4"></script>
+  <script src="js/projects.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 
 </body>
 </html>

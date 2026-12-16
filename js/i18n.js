@@ -1,20 +1,21 @@
 /* ===================================================================
-   I18N.JS — Internationalization (IT/EN) toggle system
+   I18N.JS — Bilingual Internationalization (IT / EN) — v4
+   Polished, natural Italian copy + consistent technical English.
+   Zero UI emojis.
    =================================================================== */
 
 (function () {
   'use strict';
 
-  /* --- Per-page <title> & <meta name="description"> --- */
   const pageMeta = {
     home: {
       title: {
-        it: 'Nicolò Favagrossa — Particle Physics & R&D',
+        it: 'Nicolò Favagrossa — Fisica delle Particelle & R&D',
         en: 'Nicolò Favagrossa — Particle Physics & R&D'
       },
       description: {
-        it: 'Studente magistrale in Fisica delle Particelle e Astroparticelle all\'Università degli Studi di Milano. Portfolio, progetti scientifici, analisi dati e R&D.',
-        en: 'Master\'s student in Particle & Astroparticle Physics at the University of Milan. Portfolio, scientific projects, data analysis, and R&D.'
+        it: 'Laureando magistrale in Fisica delle Particelle e Astroparticelle all\'Università degli Studi di Milano. Analisi dati JUNO/ATLAS, simulazioni Geant4, R&D e materiale didattico.',
+        en: 'Master\'s student in Particle and Astroparticle Physics at the University of Milan. JUNO/ATLAS data analysis, Geant4 simulations, R&D, and teaching notes.'
       }
     },
     projects: {
@@ -23,28 +24,28 @@
         en: 'Projects — Nicolò Favagrossa'
       },
       description: {
-        it: 'Esplora nel dettaglio i progetti di Nicolò Favagrossa: analisi dati per JUNO, ATLAS, IceCube, Auger e simulazioni Monte Carlo in C++/ROOT e Python.',
-        en: 'Explore Nicolò Favagrossa\'s projects in detail: data analysis for JUNO, ATLAS, IceCube, Auger, and Monte Carlo simulations in C++/ROOT and Python.'
+        it: 'Catalogo dei progetti scientifici di Nicolò Favagrossa: JUNO, rivelatori al silicio e Geant4, ATLAS, IceCube, Pierre Auger e simulazioni Monte Carlo con plot e presentazioni.',
+        en: 'Scientific project portfolio of Nicolò Favagrossa: JUNO, silicon detectors & Geant4, ATLAS, IceCube, Pierre Auger, and Monte Carlo simulations with plots and slides.'
       }
     },
     teaching: {
       title: {
-        it: 'Teaching — Nicolò Favagrossa',
-        en: 'Teaching — Nicolò Favagrossa'
+        it: 'Teaching & Appunti — Nicolò Favagrossa',
+        en: 'Teaching & Notes — Nicolò Favagrossa'
       },
       description: {
-        it: 'Materiale didattico su Matematica e Fisica in arrivo. Spiegazioni, esercizi e risorse per studenti.',
-        en: 'Educational material on Mathematics and Physics coming soon. Explanations, exercises, and resources for students.'
+        it: 'Appunti universitari in LaTeX, 10 relazioni di laboratorio di fisica, esercizi svolti e lezioni private di Matematica e Fisica.',
+        en: 'University physics lecture notes in LaTeX, 10 laboratory reports, solved exercises, and private tutoring in Mathematics and Physics.'
       }
     },
     blog: {
       title: {
-        it: 'Blog — Nicolò Favagrossa',
-        en: 'Blog — Nicolò Favagrossa'
+        it: 'Note & Articoli — Nicolò Favagrossa',
+        en: 'Notes & Articles — Nicolò Favagrossa'
       },
       description: {
-        it: 'Articoli su fisica delle particelle, analisi dati, esperienze di laboratorio e molto altro. In arrivo.',
-        en: 'Articles on particle physics, data analysis, laboratory experiences, and more. Coming soon.'
+        it: 'Approfondimenti su fisica dei rivelatori, analisi dati e sperimentazione in laboratorio.',
+        en: 'Write-ups on detector physics, data analysis, and experimental lab work.'
       }
     },
     error404: {
@@ -63,214 +64,280 @@
     /* --- Accessibility & Navigation --- */
     'nav.skip': { it: 'Vai al contenuto principale', en: 'Skip to main content' },
     'nav.backToTop': { it: 'Torna su', en: 'Back to top' },
+    'nav.themeToggle': { it: 'Cambia tema chiaro/scuro', en: 'Toggle light/dark theme' },
     'nav.about': { it: 'Chi sono', en: 'About' },
     'nav.experience': { it: 'Percorso', en: 'Journey' },
     'nav.skills': { it: 'Competenze', en: 'Skills' },
     'nav.projects': { it: 'Progetti', en: 'Projects' },
-    'nav.contact': { it: 'Contatti', en: 'Contact' },
     'nav.teaching': { it: 'Teaching', en: 'Teaching' },
-    'nav.blog': { it: 'Blog', en: 'Blog' },
+    'nav.contact': { it: 'Contatti', en: 'Contact' },
 
     /* --- Hero --- */
-    'hero.badge': {
-      it: '⚛️ Fisica delle Particelle & R&D · Milano',
-      en: '⚛️ Particle Physics & R&D · Milan'
+    'hero.meta': {
+      it: 'Fisica delle Particelle · R&D · Milano',
+      en: 'Particle Physics · R&D · Milan'
     },
-    'hero.greeting': { it: 'Ciao, mi chiamo', en: 'Hi, my name is' },
-    'hero.name': { it: 'Nicolò Favagrossa', en: 'Nicolò Favagrossa' },
+    'hero.role': {
+      it: 'Fisica Sperimentale &amp; R&amp;D',
+      en: 'Experimental Physics &amp; R&amp;D'
+    },
     'hero.tagline': {
-      it: 'Studente magistrale in Fisica delle Particelle & Astroparticelle. Unisco il rigore della ricerca fondamentale con l\'approccio pratico del mondo R&D.',
-      en: 'Master\'s student in Particle Physics & Astroparticles. I bridge the rigor of fundamental research with the hands-on approach of R&D.'
+      it: 'Laureando magistrale in Fisica delle Particelle e Astroparticelle all\'Università degli Studi di Milano. Lavoro tra analisi dati per rivelatori (JUNO, ATLAS), simulazioni Geant4 e laboratorio R&amp;D.',
+      en: 'Master\'s student in Particle and Astroparticle Physics at the University of Milan. I work across detector data analysis (JUNO, ATLAS), Geant4 simulations, and hands-on R&amp;D laboratories.'
     },
-    'hero.cta.projects': { it: 'Scopri i miei progetti', en: 'Explore my projects' },
-    'hero.cta.cv': { it: '📄 Scarica CV', en: '📄 Download CV' },
-    'hero.scroll': { it: 'Scorri', en: 'Scroll' },
+    'hero.cta.projects': { it: 'Esplora i progetti', en: 'Explore projects' },
+    'hero.cta.teaching': { it: 'Teaching & Appunti', en: 'Teaching & Notes' },
+    'hero.cta.cv': { it: 'Curriculum Vitae', en: 'Curriculum Vitae' },
+    'hero.detector.title': { it: 'EVENT DISPLAY · JUNO CD', en: 'EVENT DISPLAY · JUNO CD' },
+    'hero.detector.live': { it: 'COSMIC μ⁻', en: 'COSMIC μ⁻' },
+    'hero.detector.hint': { it: 'Clicca per simulare un muone', en: 'Click to trigger a muon' },
+    'hero.detector.tel1': { it: 'ENERGIA μ', en: 'MUON E' },
+    'hero.detector.tel2': { it: 'ZENIT', en: 'ZENITH' },
+    'hero.detector.tel3': { it: 'SEGNALE PMT', en: 'PMT SIGNAL' },
 
     /* --- About --- */
+    'about.kicker': { it: '01 // Profilo', en: '01 // Profile' },
     'about.title': { it: 'Chi sono', en: 'About Me' },
     'about.subtitle': {
-      it: 'Un ponte tra l\'accademia e l\'industria',
-      en: 'Bridging academia and industry'
+      it: 'Ricerca sperimentale, calcolo scientifico e laboratorio',
+      en: 'Experimental research, scientific computing, and lab work'
     },
     'about.p1': {
-      it: 'Sono uno studente magistrale in Fisica (indirizzo <strong>Particelle Elementari e Astroparticelle</strong>) all\'Università degli Studi di Milano. Il mio percorso si divide tra la <strong>ricerca fondamentale</strong> — in particolare l\'analisi dati dei muoni cosmici per l\'esperimento JUNO — e l\'<strong>esperienza pratica</strong> maturata in oltre due anni come Tecnico di Laboratorio R&D Junior in una startup del settore energetico.',
-      en: 'I\'m a Master\'s student in Physics (<strong>Elementary Particles and Astroparticles</strong>) at the University of Milan. My path splits between <strong>fundamental research</strong> — specifically cosmic muon data analysis for the JUNO experiment — and the <strong>hands-on experience</strong> gained during 2+ years as a Junior R&D Lab Technician at an energy-sector startup.'
+      it: 'Studio Fisica Magistrale (indirizzo <strong>Particelle Elementari e Astroparticelle</strong>) all\'Università degli Studi di Milano. Ho lavorato sui primi dati dei muoni cosmici dell\'esperimento <strong>JUNO</strong> e, in parallelo agli studi, ho maturato oltre due anni di esperienza in laboratorio come <strong>Tecnico R&amp;D Junior</strong> in una startup del settore energetico.',
+      en: 'I am a Master\'s student in Physics (<strong>Elementary Particles and Astroparticles</strong>) at the University of Milan. I worked on early cosmic muon data from the <strong>JUNO</strong> experiment while gaining over two years of hands-on experience as a <strong>Junior R&amp;D Lab Technician</strong> at an energy-sector startup.'
     },
     'about.p2': {
-      it: 'Mi piace "sporcarmi le mani" sia con il codice che in laboratorio: cerco costantemente di unire il <strong>rigore analitico</strong> del mondo accademico con la <strong>concretezza e il problem-solving</strong> tipici delle startup. Nel tempo libero apprezzo i Lego, i videogiochi e i documentari spaziali.',
-      en: 'I enjoy getting my hands dirty with both code and hardware, constantly merging the <strong>analytical rigor</strong> of academia with the <strong>practical problem-solving</strong> mindset of startups. In my free time, I\'m into Lego, video games, and space documentaries.'
+      it: 'Mi trovo a mio agio tanto davanti al terminale quanto al banco sperimentale: mi piace passare dal modello teorico alla misura reale, sviluppando strumenti di analisi in <strong>C++, ROOT, Geant4 e Python</strong>. Fuori dal laboratorio amo nuotare, costruisco set Lego, gioco ai videogiochi, mi tengo aggiornato sulle ultime novità del mondo tech e ultimamente mi sono appassionato anche alla finanza personale.',
+      en: 'I feel equally at home at the terminal and at the lab bench: I enjoy moving from theoretical models to real measurements, building analysis pipelines in <strong>C++, ROOT, Geant4, and Python</strong>. Outside the lab, I love swimming, building Lego sets, playing video games, keeping up with the latest tech news, and lately exploring personal finance.'
     },
-    'about.highlight1.number': { it: '2+', en: '2+' },
-    'about.highlight1.label': { it: 'Anni in R&D', en: 'Years in R&D' },
+    'about.photo.loc': { it: 'MILANO · UNIMI', en: 'MILAN · UNIMI' },
+    'about.highlight1.kicker': { it: 'INDUSTRIA', en: 'INDUSTRY' },
+    'about.highlight1.number': { it: '2+ anni', en: '2+ yrs' },
+    'about.highlight1.label': { it: 'Laboratorio R&D · Kilometro Rosso', en: 'R&D Laboratory · Kilometro Rosso' },
+    'about.highlight2.kicker': { it: 'RICERCA', en: 'RESEARCH' },
     'about.highlight2.number': { it: 'JUNO', en: 'JUNO' },
-    'about.highlight2.label': { it: 'Esperimento', en: 'Experiment' },
+    'about.highlight2.label': { it: 'Tesi sui muoni cosmici (C++/ROOT)', en: 'Cosmic muon thesis (C++/ROOT)' },
+    'about.highlight3.kicker': { it: 'FORMAZIONE', en: 'EDUCATION' },
     'about.highlight3.number': { it: 'UniMi', en: 'UniMi' },
-    'about.highlight3.label': { it: 'Magistrale', en: 'Master\'s' },
+    'about.highlight3.label': { it: 'Magistrale in Fisica (BSc 105/110)', en: 'MSc Physics (BSc 105/110)' },
 
     /* --- Experience & Education --- */
-    'exp.title': { it: 'Percorso', en: 'Journey' },
-    'exp.subtitle': { it: 'Il mio percorso tra accademia e industria', en: 'My path between academia and industry' },
-    'exp.tab.experience': { it: '💼 Esperienze', en: '💼 Experience' },
-    'exp.tab.education': { it: '🎓 Istruzione', en: '🎓 Education' },
+    'exp.kicker': { it: '02 // Percorso', en: '02 // Background' },
+    'exp.title': { it: 'Esperienze e Formazione', en: 'Experience & Education' },
+    'exp.subtitle': {
+      it: 'Attività professionale in laboratorio R&D e percorso universitario',
+      en: 'Professional R&D lab experience and academic track'
+    },
+    'exp.tab.experience': { it: 'Esperienze', en: 'Experience' },
+    'exp.tab.education': { it: 'Istruzione', en: 'Education' },
 
-    /* Experience entries */
     'exp.work1.date': { it: 'Gen 2025 — Mag 2026', en: 'Jan 2025 — May 2026' },
     'exp.work1.title': { it: 'Tecnico di Laboratorio R&D Junior', en: 'Junior R&D Lab Technician' },
     'exp.work1.org': { it: 'Prometheus S.p.A. — Kilometro Rosso, Bergamo', en: 'Prometheus S.p.A. — Kilometro Rosso, Bergamo' },
     'exp.work1.desc': {
-      it: 'Progettazione e implementazione di campagne sperimentali basate su modelli teorici. Sviluppo di strumenti di analisi dati e modelli numerici (Python, C++) per la validazione di fenomeni fisici e calibrazione di sensori. Interfaccia tecnica tra R&D, partner accademici e investitori tramite redazione di report scientifici.',
-      en: 'Design and implementation of experimental campaigns based on theoretical models. Development of data analysis tools and numerical models (Python, C++) for physical phenomena validation and sensor calibration. Technical interface between R&D, academic partners, and investors through scientific reporting.'
+      it: 'Progettazione ed esecuzione di campagne sperimentali a partire da modelli teorici. Sviluppo di strumenti di analisi dati e modelli numerici (Python, C++) per validare fenomeni fisici e calibrare sensori, con redazione di report scientifici a supporto del dialogo tecnico con partner accademici e investitori.',
+      en: 'Design and execution of experimental campaigns grounded in theoretical models. Development of Python and C++ data analysis tools and numerical models to validate physical phenomena and calibrate sensors, plus scientific reporting for academic partners and investors.'
     },
 
     'exp.work2.date': { it: 'Nov 2023 — Gen 2025', en: 'Nov 2023 — Jan 2025' },
     'exp.work2.title': { it: 'Assistente Tecnico R&D Junior', en: 'Junior R&D Assistant Technician' },
     'exp.work2.org': { it: 'Prometheus S.p.A. — Kilometro Rosso, Bergamo', en: 'Prometheus S.p.A. — Kilometro Rosso, Bergamo' },
     'exp.work2.desc': {
-      it: 'Supporto operativo allo scale-up: transizione dai setup prototipali della fase early-stage all\'infrastruttura R&D presso il Kilometro Rosso. Gestione operativa del laboratorio: approntamento della strumentazione di misura, preparazione di campioni e soluzioni, e ottimizzazione della logistica dei materiali. Collaborazione con Senior Nuclear Engineers per la configurazione di strumentazione nucleare.',
-      en: 'Operational support for scale-up: transition from early-stage prototype setups to the R&D infrastructure at Kilometro Rosso. Laboratory operations management: preparation of measurement instrumentation, sample and solution preparation, and materials logistics optimization. Collaboration with Senior Nuclear Engineers for nuclear instrumentation configuration.'
+      it: 'Supporto operativo alla transizione dai primi setup prototipali all\'infrastruttura R&D presso il Kilometro Rosso. Gestione quotidiana del laboratorio — preparazione di strumentazione di misura, campioni, soluzioni e materiali — e collaborazione con ingegneri nucleari senior nella configurazione di rivelatori e strumentazione nucleare.',
+      en: 'Operational support for scaling from early-stage prototype setups to the R&D facility at Kilometro Rosso. Daily laboratory operations — measurement instrumentation, sample preparation, and logistics — working alongside Senior Nuclear Engineers to configure nuclear detectors and instrumentation.'
     },
 
-    /* Education entries */
     'exp.edu1.date': { it: '2025 — Presente', en: '2025 — Present' },
     'exp.edu1.title': { it: 'Laurea Magistrale in Fisica', en: 'Master\'s Degree in Physics' },
-    'exp.edu1.org': { it: 'Università degli Studi di Milano — Particelle e Astroparticelle', en: 'University of Milan — Particles & Astroparticles' },
+    'exp.edu1.org': { it: 'Università degli Studi di Milano — Particelle e Astroparticelle', en: 'University of Milan — Particle & Astroparticle Physics' },
     'exp.edu1.desc': {
-      it: 'Percorso magistrale con focus su fisica delle alte energie, rivelatori di particelle e analisi dati avanzata. Tesi sull\'analisi dei muoni cosmici per l\'esperimento JUNO.',
-      en: 'Master\'s program focused on high-energy physics, particle detectors, and advanced data analysis. Thesis on cosmic muon analysis for the JUNO experiment.'
+      it: 'Percorso specialistico in fisica delle alte energie, fisica dei rivelatori (calorimetri elettromagnetici, tracciatori al silicio e simulazioni Geant4) e analisi statistica dei dati sperimentali.',
+      en: 'Graduate specialization in high-energy physics, particle detectors (electromagnetic calorimeters, silicon trackers, and Geant4 simulations), and advanced statistical data analysis.'
     },
 
     'exp.edu2.date': { it: '2020 — 2024', en: '2020 — 2024' },
     'exp.edu2.title': { it: 'Laurea Triennale in Fisica', en: 'Bachelor\'s Degree in Physics' },
-    'exp.edu2.org': { it: 'Università degli Studi di Milano — Voto: 105/110', en: 'University of Milan — Grade: 105/110' },
+    'exp.edu2.org': { it: 'Università degli Studi di Milano — Voto: 105/110', en: 'University of Milan — Final Grade: 105/110' },
     'exp.edu2.desc': {
-      it: 'Tesi: analisi indipendente dei muoni cosmici dai primi dati grezzi del rivelatore JUNO, sviluppata in C++/ROOT. Sviluppo di un metodo di analisi dati indipendente con benchmarking rispetto agli algoritmi ufficiali della collaborazione JUNO.',
-      en: 'Thesis: independent cosmic muon analysis from the first raw data of the JUNO detector, developed in C++/ROOT. Development of an independent data analysis method with benchmarking against the official JUNO collaboration algorithms.'
+      it: 'Tesi sperimentale sulla collaborazione internazionale JUNO: sviluppo in C++/ROOT di una pipeline indipendente per l\'identificazione dei muoni cosmici dai primi dati grezzi della fase di riempimento, confrontata con gli algoritmi ufficiali.',
+      en: 'Experimental thesis within the JUNO international collaboration: C++/ROOT independent analysis pipeline for cosmic muon identification on early raw filling-phase data, benchmarked against official collaboration algorithms.'
     },
 
-    /* --- Skills (preserve <span class="icon"> styling) --- */
-    'skills.title': { it: 'Competenze Tecniche', en: 'Technical Skills' },
-    'skills.subtitle': { it: 'Strumenti e tecnologie che utilizzo quotidianamente', en: 'Tools and technologies I use daily' },
-    'skills.cat1': { it: '<span class="icon">💻</span> Programmazione', en: '<span class="icon">💻</span> Programming' },
-    'skills.cat2': { it: '<span class="icon">📊</span> Analisi Dati', en: '<span class="icon">📊</span> Data Analysis' },
-    'skills.cat3': { it: '<span class="icon">🔬</span> Lab & Hardware', en: '<span class="icon">🔬</span> Lab & Hardware' },
+    /* --- Skills --- */
+    'skills.kicker': { it: '03 // Competenze', en: '03 // Technical Stack' },
+    'skills.title': { it: 'Strumenti e Tecnologie', en: 'Tools & Technologies' },
+    'skills.subtitle': {
+      it: 'Linguaggi, framework di simulazione e strumentazione di laboratorio',
+      en: 'Languages, simulation frameworks, and laboratory instrumentation'
+    },
+    'skills.cat1': { it: 'Programmazione & Simulazione', en: 'Programming & Simulation' },
+    'skills.cat2': { it: 'Analisi Dati & Statistica', en: 'Data Analysis & Statistics' },
+    'skills.cat3': { it: 'Laboratorio & Hardware', en: 'Laboratory & Hardware' },
     'skills.tag.stat': { it: 'Analisi Statistica', en: 'Statistical Analysis' },
-    'skills.tag.detectors': { it: 'Rivelatori', en: 'Detectors' },
-    'skills.tag.electronics': { it: 'Elettronica', en: 'Electronics' },
+    'skills.tag.detectors': { it: 'Rivelatori (PMT, Si)', en: 'Detectors (PMT, Si)' },
+    'skills.tag.electronics': { it: 'Elettronica & DAQ', en: 'Electronics & DAQ' },
     'skills.tag.calibration': { it: 'Calibrazione Sensori', en: 'Sensor Calibration' },
     'skills.tag.setups': { it: 'Setup Sperimentali', en: 'Experimental Setups' },
 
-    /* --- Projects & PDF Viewer --- */
+    /* --- Projects --- */
+    'projects.kicker': { it: '04 // Portfolio Scientifico', en: '04 // Scientific Portfolio' },
     'projects.title': { it: 'Progetti in Evidenza', en: 'Featured Projects' },
     'projects.subtitle': {
-      it: 'I miei progetti principali — dalla fisica delle particelle alla simulazione Monte Carlo',
-      en: 'My main projects — from particle physics to Monte Carlo simulation'
+      it: 'Analisi dati sperimentali, simulazioni Geant4 e studi di fisica delle particelle con plot e presentazioni',
+      en: 'Experimental data analyses, Geant4 simulations, and particle physics studies with plots and slides'
     },
-    'projects.viewAll': { it: 'Esplora tutti i progetti →', en: 'Explore all projects →' },
+    'projects.viewAll': { it: 'Esplora tutti gli 11 progetti', en: 'Explore all 11 projects' },
     'projects.filter.all': { it: 'Tutti', en: 'All' },
+    'projects.filter.hep': { it: 'HEP & Astroparticelle', en: 'HEP & Astroparticles' },
+    'projects.filter.detectors': { it: 'Geant4 & Rivelatori', en: 'Geant4 & Detectors' },
     'projects.filter.python': { it: 'Python', en: 'Python' },
     'projects.filter.cpp': { it: 'C++ / ROOT', en: 'C++ / ROOT' },
-    'projects.filter.slides': { it: '📊 Con Presentazione', en: '📊 With Slides' },
-    'projects.slides': { it: '📊 Presentazione', en: '📊 Presentation' },
-    'projects.slidesFull': { it: '📊 Vedi Presentazione', en: '📊 View Presentation' },
+    'projects.filter.docs': { it: 'Con PDF / Slide', en: 'With PDF / Slides' },
+    'projects.zoomPlot': { it: 'Ingrandisci plot', en: 'Zoom plot' },
+    'projects.plotsLabel': { it: 'plot', en: 'plots' },
+    'projects.highlightsTitle': { it: 'Punti chiave', en: 'Key highlights' },
     'projects.code': { it: 'GitHub ↗', en: 'GitHub ↗' },
-    'pdf.openTab': { it: '↗ Nuova scheda', en: '↗ New tab' },
-    'pdf.download': { it: '⬇ Scarica', en: '⬇ Download' },
-    'pdf.close': { it: 'Chiudi', en: 'Close' },
+    'projects.texSource': { it: 'Sorgente .tex ↗', en: '.tex Source ↗' },
+    'projects.slides': { it: 'Slide PDF', en: 'Slides PDF' },
+    'projects.thesis': { it: 'Tesi PDF', en: 'Thesis PDF' },
+    'projects.report': { it: 'Report PDF', en: 'Report PDF' },
+    'projects.labReport': { it: 'Relazione PDF', en: 'Lab Report PDF' },
 
-    /* Project-specific contexts (rich descriptions beyond GitHub) */
-    'project.higgs-production-analysis.context': {
-      it: 'Analisi computazionale per l\'identificazione dei meccanismi di produzione del Bosone di Higgs a LHC. Simulazione Monte Carlo con MadGraph5, Pythia8 e Delphes delle topologie principali (ggF, VBF, WH, ZH) e analisi "blind" su campioni ATLAS Open Data nel canale H → ZZ* → 4ℓ.',
-      en: 'Computational analysis for identifying Higgs boson production mechanisms at the LHC. Monte Carlo simulation with MadGraph5, Pythia8, and Delphes of the main topologies (ggF, VBF, WH, ZH), and blind analysis on ATLAS Open Data samples in the H → ZZ* → 4ℓ channel.'
+    /* --- Home Teaching Teaser --- */
+    'homeTeach.kicker': { it: '05 // Teaching & Archivio LaTeX', en: '05 // Teaching & LaTeX Archive' },
+    'homeTeach.title': { it: 'Appunti, Relazioni e Didattica', en: 'Lecture Notes, Lab Reports & Tutoring' },
+    'homeTeach.subtitle': {
+      it: 'Tutto il materiale accademico curato in NicoFava/Latex, consultabile direttamente in PDF sul sito',
+      en: 'Academic material from NicoFava/Latex, viewable directly in the built-in PDF reader'
     },
-    'project.icecube-neutrino-analysis.context': {
-      it: 'Suite di analisi per la ricerca di sorgenti puntiformi di neutrini astrofisici (NGC 1068, TXS 0506+056) utilizzando 14 anni di dati IceCube Tracks. Include analisi di likelihood non-binnata con SkyLLH, mappe HEALPix e stima del fondo tramite scrambling Monte Carlo.',
-      en: 'Analysis suite for astrophysical neutrino point-source searches (NGC 1068, TXS 0506+056) using 14 years of IceCube Tracks data. Features unbinned likelihood analysis with SkyLLH, HEALPix skymaps, and background estimation via Monte Carlo scrambling.'
+    'homeTeach.cta': { it: 'Apri la sezione Teaching', en: 'Open Teaching Archive' },
+    'homeTeach.c1.kicker': { it: 'CORSI MAGISTRALI & TRIENNALE', en: 'COURSE NOTES' },
+    'homeTeach.c1.title': { it: 'Appunti in LaTeX & Esercizi', en: 'LaTeX Lecture Notes & Exercises' },
+    'homeTeach.c1.desc': {
+      it: 'Appunti completi di Istituzioni di Fisica Nucleare e Subnucleare (Prof. Andreazza), Interazioni Elettrodeboli (Prof. Ragusa) ed esercizi svolti.',
+      en: 'Complete LaTeX lecture notes for Nuclear & Subnuclear Physics (Prof. Andreazza), Electroweak Interactions (Prof. Ragusa), and solved exercises.'
     },
-    'project.auger-anisotropy-scan.context': {
-      it: 'Suite avanzata in Python per l\'analisi statistica dei raggi cosmici ad altissima energia (UHECR). Utilizza metodi Monte Carlo ottimizzati per individuare clustering e anisotropie attorno a sorgenti extragalattiche come NGC 5128 (Centaurus A).',
-      en: 'Advanced Python suite for ultra-high-energy cosmic ray (UHECR) statistical analysis. Uses optimized Monte Carlo methods to detect clustering and anisotropies around extragalactic sources like NGC 5128 (Centaurus A).'
+    'homeTeach.c1.link': { it: 'Sfoglia gli appunti →', en: 'Browse notes →' },
+    'homeTeach.c2.kicker': { it: '10 ESPERIMENTI CON PLOT', en: '10 LAB EXPERIMENTS' },
+    'homeTeach.c2.title': { it: 'Archivio Relazioni di Laboratorio', en: 'Laboratory Reports Archive' },
+    'homeTeach.c2.desc': {
+      it: 'Dall\'Effetto Compton e dalla vita media dei muoni a Millikan, Michelson, ottica ed elettronica: ogni relazione include anteprima grafica e PDF.',
+      en: 'From Compton scattering and cosmic muon lifetime to Millikan, Michelson, optics, and electronics — each with figure previews and PDF.'
     },
-    'project.juno-cosmic-muons-analysis.context': {
-      it: 'Framework C++/ROOT sviluppato per la tesi di laurea: un metodo di analisi indipendente per identificare e caratterizzare i muoni cosmici a partire dai primissimi dati grezzi acquisiti dal rivelatore JUNO durante la fase di riempimento.',
-      en: 'C++/ROOT framework built for my thesis: an independent analysis method to identify and characterize cosmic muons from the very first raw data acquired by the JUNO detector during its filling phase.'
+    'homeTeach.c2.link': { it: 'Esplora le relazioni →', en: 'Explore lab reports →' },
+    'homeTeach.c3.kicker': { it: 'MATEMATICA & FISICA', en: 'MATH & PHYSICS' },
+    'homeTeach.c3.title': { it: 'Lezioni Private & Preparazione TOLC', en: 'Private Tutoring & Exam Prep' },
+    'homeTeach.c3.desc': {
+      it: 'Supporto mirato per studenti delle superiori, recupero debiti e test universitari, online con lavagna condivisa o in presenza.',
+      en: 'Tailored one-on-one tutoring for high-school students, exam recovery, and university entrance tests — online or in person.'
     },
-    'project.atlas-hzz4l-analysis.context': {
-      it: 'Analisi dati basata su PyROOT per la ricostruzione del decadimento del Bosone di Higgs nel canale H → ZZ* → 4ℓ. Sviluppata su 10 fb⁻¹ di ATLAS Open Data (13 TeV), include pipeline batch, cutflow cinematici e "Money Plots" con ratio pad e incertezze statistiche.',
-      en: 'PyROOT-based data analysis for reconstructing the Higgs boson decay in the H → ZZ* → 4ℓ channel. Built using 10 fb⁻¹ of ATLAS Open Data (13 TeV), featuring automated batch pipelines, kinematic cutflows, and publication-style "Money Plots" with ratio pads.'
+    'homeTeach.c3.link': { it: 'Scopri il metodo →', en: 'See tutoring details →' },
+
+    /* --- Projects Subpage --- */
+    'projectsPage.kicker': { it: 'ARCHIVIO SCIENTIFICO & SOFTWARE', en: 'SCIENTIFIC & SOFTWARE CATALOG' },
+    'projectsPage.title': { it: 'Tutti i Progetti', en: 'All Projects' },
+    'projectsPage.subtitle': {
+      it: 'Analisi dati per rivelatori, simulazioni Geant4/Monte Carlo e studi di fisica delle alte energie. Clicca sui plot per aprirli in alta definizione.',
+      en: 'Detector data analyses, Geant4/Monte Carlo simulations, and high-energy physics studies. Click any plot to inspect it full-size.'
     },
-    'project.MC-Nuclear-Scattering.context': {
-      it: 'Simulazione Monte Carlo in C++/ROOT per l\'analisi della propagazione degli errori sulla misura della sezione d\'urto differenziale dello scattering Compton nucleare.',
-      en: 'Monte Carlo simulation in C++/ROOT for error propagation analysis on the differential cross-section measurement of nuclear Compton scattering.'
+
+    /* --- Teaching Subpage --- */
+    'teachingPage.kicker': { it: 'ARCHIVIO DIDATTICO · NICOFAVA/LATEX', en: 'EDUCATIONAL ARCHIVE · NICOFAVA/LATEX' },
+    'teachingPage.title': { it: 'Teaching, Appunti & Relazioni', en: 'Teaching, Notes & Lab Reports' },
+    'teachingPage.subtitle': {
+      it: 'Appunti universitari scritti in LaTeX, archivio completo delle relazioni sperimentali con anteprime dei grafici e lezioni private di Matematica e Fisica. Tutti i PDF si aprono direttamente qui.',
+      en: 'University lecture notes typeset in LaTeX, complete experimental lab report archive with plot previews, and private tutoring in Mathematics and Physics. All PDFs open directly on-site.'
     },
-    'project.Latex.context': {
-      it: 'Archivio in continuo aggiornamento dove organizzo il mio materiale accademico, professionale e personale — appunti, relazioni, tesi e presentazioni in LaTeX.',
-      en: 'A continuously updated archive where I organize my academic, professional, and personal material — notes, reports, theses, and presentations in LaTeX.'
+    'teachingPage.stat1': { it: 'Appunti & Dispense', en: 'Lecture Notes' },
+    'teachingPage.stat2': { it: 'Relazioni di Lab', en: 'Lab Reports' },
+    'teachingPage.repoBtn': { it: 'Repository NicoFava/Latex ↗', en: 'NicoFava/Latex Repo ↗' },
+    'teaching.notes.kicker': { it: '01 // Dispense & Approfondimenti', en: '01 // Lecture Notes & Handouts' },
+    'teaching.notes.title': { it: 'Appunti Universitari (LaTeX)', en: 'University Lecture Notes (LaTeX)' },
+    'teaching.notes.subtitle': {
+      it: 'Clicca sulle figure per ingrandirle o espandi gli argomenti trattati prima di aprire il PDF.',
+      en: 'Click any figure to zoom or expand the covered syllabus before opening the PDF.'
     },
+    'teaching.notes.showTopics': { it: 'Mostra argomenti trattati', en: 'Show covered topics' },
+    'teaching.notes.hideTopics': { it: 'Nascondi argomenti', en: 'Hide topics' },
+    'teaching.labs.kicker': { it: '02 // Fisica Sperimentale UniMi', en: '02 // Experimental Physics UniMi' },
+    'teaching.labs.title': { it: 'Archivio Relazioni di Laboratorio', en: 'Laboratory Reports Archive' },
+    'teaching.labs.subtitle': {
+      it: 'Clicca su una relazione per vedere il plot sperimentale, la sintesi della misura e aprire il PDF completo.',
+      en: 'Click any report row to inspect its experimental plot, measurement summary, and open the full PDF.'
+    },
+    'teaching.labs.filter.all': { it: 'Tutte', en: 'All' },
+    'teaching.labs.filter.nuclear': { it: 'Nucleare & Moderna', en: 'Nuclear & Modern' },
+    'teaching.labs.filter.optics': { it: 'Ottica & Elettronica', en: 'Optics & Electronics' },
+    'teaching.labs.filter.mechanics': { it: 'Meccanica & Acustica', en: 'Mechanics & Acoustics' },
+    'teaching.labs.search': { it: 'Cerca esperimento (es. Compton)...', en: 'Search experiment (e.g. Compton)...' },
+    'teaching.labs.preview': { it: 'Anteprima', en: 'Preview' },
+    'teaching.labs.openPdf': { it: 'Apri PDF nel sito', en: 'Open PDF on-site' },
+    'teaching.labs.empty': { it: 'Nessuna relazione trovata con questo filtro.', en: 'No lab reports match this filter.' },
+
+    'teaching.tutor.kicker': { it: '03 // Lezioni Private & Mentoring', en: '03 // Private Tutoring & Mentoring' },
+    'teaching.tutor.title': { it: 'Lezioni di Matematica e Fisica', en: 'Mathematics & Physics Tutoring' },
+    'teaching.tutor.intro': {
+      it: 'Oltre alla ricerca, seguo studenti delle scuole superiori e futuri universitari con un metodo pratico: capire la logica fisica e matematica dietro i problemi, invece di memorizzare formule a caso.',
+      en: 'Alongside research, I tutor high-school and prospective university students with a clear goal: understanding the physical and mathematical logic behind problems rather than rote memorization.'
+    },
+    'teaching.tutor.p1.title': { it: 'Recupero Debiti & Verifiche', en: 'Exam Recovery & Tests' },
+    'teaching.tutor.p1.desc': { it: 'Piani di studio mirati per colmare le lacune e affrontare verifiche o esami di riparazione con metodo e sicurezza.', en: 'Structured study plans to close gaps and prepare confidently for school tests or recovery exams.' },
+    'teaching.tutor.p2.title': { it: 'Preparazione TOLC & Test', en: 'TOLC & University Entry' },
+    'teaching.tutor.p2.desc': { it: 'Allenamento logico-matematico e ripasso mirato per i test d\'ingresso universitari in area STEM.', en: 'Logical training and targeted STEM revision for Italian university entrance exams (TOLC).' },
+    'teaching.tutor.p3.title': { it: 'Lezioni Preparate in Anticipo', en: 'Zero Wasted Time' },
+    'teaching.tutor.p3.desc': { it: 'Mi invii argomenti ed esercizi prima dell\'incontro: arrivo già con schemi pronti per sfruttare ogni minuto.', en: 'Send topics ahead of time so every session starts with prepared diagrams and curated exercises.' },
+    'teaching.tutor.p4.title': { it: 'Supporto tra una Lezione e l\'Altra', en: 'Between-Session Support' },
+    'teaching.tutor.p4.desc': { it: 'Se ti blocchi su un esercizio a casa, puoi scrivermi per un suggerimento metodologico rapido.', en: 'Stuck on a homework problem? Students can reach out for a quick methodological hint.' },
+    'teaching.tutor.asideTitle': { it: 'Come funziona', en: 'How it works' },
+    'teaching.tutor.asideDesc': { it: 'Lezioni individuali online (con videocamera e lavagna/tablet condiviso in tempo reale) oppure in presenza in zona Milano / Bergamo.', en: 'One-on-one sessions online (with live shared tablet whiteboard) or in person in the Milan / Bergamo area.' },
+    'teaching.tutor.m1': { it: '· Livello: Scuole Superiori, TOLC, Fisica 1 / Analisi 1', en: '· Level: High School, TOLC, Intro Physics / Calculus' },
+    'teaching.tutor.m2': { it: '· Formato: Online con tablet condiviso o in presenza', en: '· Format: Live shared whiteboard online or in person' },
+    'teaching.tutor.m3': { it: '· Materiale: Schemi ed esercizi PDF a fine lezione', en: '· Materials: PDF notes & exercises after each session' },
+    'teaching.tutor.cta': { it: 'Scrivimi per informazioni', en: 'Email for info' },
 
     /* --- Contact --- */
-    'contact.title': { it: 'Contatti', en: 'Get in Touch' },
+    'contact.kicker': { it: '06 // Contatti', en: '06 // Contact' },
+    'contact.title': { it: 'Mettiamoci in contatto', en: 'Get in Touch' },
     'contact.subtitle': {
-      it: 'Scrivimi per collaborazioni, opportunità o anche solo per una chiacchierata su fisica e codice!',
-      en: 'Reach out for collaborations, opportunities, or just to chat about physics and code!'
+      it: 'Per collaborazioni, opportunità in ricerca o R&D, o informazioni su appunti e lezioni private, scrivimi direttamente.',
+      en: 'For collaborations, research or R&D opportunities, or questions about lecture notes and tutoring, reach out directly.'
     },
     'contact.email': { it: 'Email Personale', en: 'Personal Email' },
     'contact.email.uni': { it: 'Email Istituzionale', en: 'University Email' },
     'contact.linkedin': { it: 'LinkedIn', en: 'LinkedIn' },
     'contact.github': { it: 'GitHub', en: 'GitHub' },
     'contact.copy': { it: 'Copia', en: 'Copy' },
-    'contact.copied': { it: '✓ Copiata!', en: '✓ Copied!' },
+    'contact.copied': { it: 'Copiata', en: 'Copied' },
 
     /* --- Footer --- */
-    'footer.made': { it: 'Fatto con', en: 'Made with' },
-    'footer.and': { it: 'e', en: 'and' },
+    'footer.meta': { it: 'Milano · Fisica delle Particelle & R&D', en: 'Milan · Particle Physics & R&D' },
 
-    /* --- Coming Soon & 404 pages --- */
-    'coming.teaching.title': { it: 'In Arrivo', en: 'Coming Soon' },
-    'coming.teaching.text': {
-      it: 'Sto preparando materiale didattico su Matematica e Fisica — spiegazioni, esercizi e risorse pensate per rendere questi argomenti più accessibili. Resta sintonizzato!',
-      en: 'I\'m preparing educational material on Mathematics and Physics — explanations, exercises, and resources designed to make these subjects more accessible. Stay tuned!'
-    },
-    'coming.blog.title': { it: 'In Arrivo', en: 'Coming Soon' },
+    /* --- PDF Modal --- */
+    'pdf.openTab': { it: 'Nuova scheda ↗', en: 'New tab ↗' },
+    'pdf.download': { it: 'Scarica PDF', en: 'Download PDF' },
+    'pdf.source': { it: 'Sorgente .tex ↗', en: '.tex Source ↗' },
+    'pdf.close': { it: 'Chiudi', en: 'Close' },
+    'pdf.loading': { it: 'Caricamento PDF dal repository NicoFava/Latex...', en: 'Loading PDF from NicoFava/Latex repository...' },
+    'pdf.error': { it: 'Impossibile caricare l\'anteprima inline. Apri il documento direttamente su GitHub.', en: 'Unable to render inline preview. Open the document directly on GitHub.' },
+    'pdf.openGithub': { it: 'Apri su GitHub ↗', en: 'Open on GitHub ↗' },
+
+    /* --- Blog & 404 --- */
+    'coming.blog.code': { it: 'STATO // IN PREPARAZIONE', en: 'STATUS // IN PREPARATION' },
+    'coming.blog.title': { it: 'Note e Articoli in Arrivo', en: 'Notes & Articles Coming Soon' },
     'coming.blog.text': {
-      it: 'Presto pubblicherò articoli su fisica delle particelle, analisi dati, esperienze in laboratorio e molto altro. Torna a trovarmi!',
-      en: 'Soon I\'ll be publishing articles on particle physics, data analysis, lab experiences, and much more. Come back and visit!'
+      it: 'Nel frattempo trovi già appunti completi, 10 relazioni di laboratorio e progetti con plot interattivi nelle sezioni Progetti e Teaching.',
+      en: 'In the meantime, complete LaTeX lecture notes, 10 lab reports, and projects with interactive plots are live in the Projects and Teaching sections.'
     },
     'coming.backHome': { it: '← Torna alla Home', en: '← Back to Home' },
 
-    'error404.badge': { it: 'Errore 404', en: 'Error 404' },
-    'error404.title': { it: 'Particella non rilevata', en: 'Particle Not Detected' },
+    'error404.badge': { it: 'ERRORE 404 // TRACCIA NON RILEVATA', en: 'ERROR 404 // TRACK NOT DETECTED' },
+    'error404.title': { it: 'Particella fuori dal rivelatore', en: 'Particle Escaped the Detector' },
     'error404.text': {
-      it: 'La traiettoria richiesta sembra essere uscita dal rivelatore. La pagina che cerchi non esiste o è stata spostata.',
-      en: 'The requested trajectory seems to have escaped the detector. The page you are looking for does not exist or has been moved.'
-    },
-
-    /* --- Projects Page --- */
-    'projectsPage.title': { it: 'Tutti i Progetti', en: 'All Projects' },
-    'projectsPage.subtitle': {
-      it: 'Esplora nel dettaglio i miei progetti — dall\'analisi dati alla simulazione Monte Carlo',
-      en: 'Explore my projects in detail — from data analysis to Monte Carlo simulation'
-    },
-
-    /* --- JUNO Mini-Game --- */
-    'game.hint':            { it: '🎮 Clicca per giocare!', en: '🎮 Click to play!' },
-    'game.hintActive':      { it: '🎮 In corso · Chiudi', en: '🎮 Playing · Close' },
-    'game.title':           { it: 'Difendi JUNO!', en: 'Defend JUNO!' },
-    'game.intro':           { it: 'I muoni cosmici stanno arrivando!\nIntercettali prima che colpiscano il rivelatore.', en: 'Cosmic muons are incoming!\nIntercept them before they hit the detector.' },
-    'game.controls.mouse':  { it: 'Clicca sui muoni per eliminarli', en: 'Click on muons to destroy them' },
-    'game.controls.touch':  { it: 'Tappa sui muoni per eliminarli', en: 'Tap on muons to destroy them' },
-    'game.start':           { it: '⚡ Inizia', en: '⚡ Start' },
-    'game.score':           { it: 'Punteggio', en: 'Score' },
-    'game.time':            { it: 'Tempo', en: 'Time' },
-    'game.lives':           { it: 'Vite', en: 'Lives' },
-    'game.over':            { it: 'Tempo Scaduto!', en: "Time's Up!" },
-    'game.defeated':        { it: 'JUNO è stato colpito!', en: 'JUNO has been hit!' },
-    'game.final':           { it: 'Punteggio Finale', en: 'Final Score' },
-    'game.best':            { it: 'Miglior Punteggio', en: 'Best Score' },
-    'game.replay':          { it: '🔄 Rigioca', en: '🔄 Replay' },
-    'game.close':           { it: '✕ Chiudi', en: '✕ Close' }
+      it: 'La pagina richiesta non esiste o è stata spostata. Torna alla Home oppure esplora Progetti e Teaching.',
+      en: 'The requested page does not exist or has been moved. Return Home or browse Projects and Teaching.'
+    }
   };
 
-  /* --- State --- */
   let currentLang = localStorage.getItem('lang') || detectLang();
 
   function detectLang() {
@@ -278,7 +345,6 @@
     return browserLang.toLowerCase().startsWith('it') ? 'it' : 'en';
   }
 
-  /* --- Apply translations --- */
   function applyTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
@@ -287,7 +353,13 @@
       }
     });
 
-    /* Translate aria-label / title attributes where requested */
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (translations[key] && translations[key][currentLang]) {
+        el.setAttribute('placeholder', translations[key][currentLang]);
+      }
+    });
+
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria');
       if (translations[key] && translations[key][currentLang]) {
@@ -298,10 +370,8 @@
       }
     });
 
-    /* Update HTML lang attribute */
     document.documentElement.lang = currentLang;
 
-    /* Update page <title> & <meta name="description"> */
     const pageKey = document.body ? document.body.getAttribute('data-page') : null;
     if (pageKey && pageMeta[pageKey]) {
       if (pageMeta[pageKey].title[currentLang]) {
@@ -313,18 +383,19 @@
       }
     }
 
-    /* Update toggle buttons */
     document.querySelectorAll('.lang-toggle button').forEach(btn => {
       const isActive = btn.dataset.lang === currentLang;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
-    /* Dispatch event for other modules (e.g., projects.js, game.js) */
+    document.querySelectorAll('.cv-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-open-cv') === currentLang);
+    });
+
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: currentLang } }));
   }
 
-  /* --- Public API --- */
   window.i18n = {
     t: function (key) {
       if (translations[key] && translations[key][currentLang]) {
@@ -343,11 +414,8 @@
     }
   };
 
-  /* --- Init --- */
   document.addEventListener('DOMContentLoaded', function () {
     applyTranslations();
-
-    /* Toggle button listeners */
     document.querySelectorAll('.lang-toggle button').forEach(btn => {
       btn.addEventListener('click', function () {
         window.i18n.setLang(this.dataset.lang);
