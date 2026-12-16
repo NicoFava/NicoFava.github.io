@@ -34,11 +34,3 @@ Personal portfolio, research showcase, and academic LaTeX archive of **Nicolò F
     │   └── ...                 # Profile photo, PNG favicons & minimal Open Graph card
     └── docs/                   # Bilingual CVs (IT / EN) & local presentation PDFs
 ```
-
-## Local Preview
-
-```bash
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
