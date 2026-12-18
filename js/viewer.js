@@ -238,10 +238,20 @@
         iframe.src = activeBlobUrl;
         tabBtn.href = activeBlobUrl;
         dlBtn.href = activeBlobUrl;
-        dlBtn.setAttribute('download', opts.latexPath.split('/').pop() || 'document.pdf');
+        dlBtn.setAttribute('download', opts.filename || opts.latexPath.split('/').pop() || 'document.pdf');
         loadingBox.hidden = true;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
+        // Seamless fallback to local PDF copy if provided (e.g. bilingual CVs)
+        if (opts.url) {
+          const safeUrl = encodeURI(opts.url);
+          iframe.src = safeUrl;
+          tabBtn.href = safeUrl;
+          dlBtn.href = safeUrl;
+          dlBtn.setAttribute('download', opts.filename || '');
+          loadingBox.hidden = true;
+          return;
+        }
         spinner.hidden = true;
         loadingMsg.textContent = t('pdf.error', 'Impossibile caricare l\'anteprima inline. Puoi aprire il PDF direttamente su GitHub.');
         fallbackBtn.textContent = t('pdf.openGithub', 'Apri su GitHub ↗');
@@ -257,11 +267,15 @@
     const lang = (cvLang === 'en' || cvLang === 'it') ? cvLang : getLang();
     const base = getBasePath();
     const filename = lang === 'en' ? 'cv-favagrossa-en.pdf' : 'cv-favagrossa-it.pdf';
+    const latexPath = lang === 'en'
+      ? 'Nicolò_Favagrossa_CV_ENG/main.pdf'
+      : 'Nicolò_Favagrossa_CV_IT/main.pdf';
     const title = lang === 'en'
       ? 'Curriculum Vitae — Nicolò Favagrossa (EN)'
       : 'Curriculum Vitae — Nicolò Favagrossa (IT)';
 
     openPdf({
+      latexPath: latexPath,
       url: base + 'assets/docs/' + filename,
       filename: filename,
       title: title,
