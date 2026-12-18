@@ -18,6 +18,7 @@
   let activeBlobUrl = null;
   let activeAbortCtrl = null;
   let lastTriggerEl = null;
+  let activeSourceType = 'tex';
 
   /* Lightbox state */
   let lbFigures = [];
@@ -94,6 +95,12 @@
           <div class="pdf-loading-state" id="pdf-loading-state" hidden>
             <div class="pdf-spinner" aria-hidden="true"></div>
             <div id="pdf-loading-msg"></div>
+            <div class="pdf-progress-wrap" id="pdf-progress-wrap" hidden>
+              <div class="pdf-progress-track">
+                <div class="pdf-progress-fill" id="pdf-progress-fill"></div>
+              </div>
+              <div class="pdf-progress-meta" id="pdf-progress-meta"></div>
+            </div>
             <a class="btn btn-outline" id="pdf-fallback-btn" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
           </div>
           <iframe class="pdf-modal-iframe" id="pdf-modal-iframe" title="PDF Document Viewer"></iframe>
@@ -121,10 +128,18 @@
     const tabBtn = modal.querySelector('.pdf-open-tab');
     const dlBtn = modal.querySelector('.pdf-download');
     const closeBtn = modal.querySelector('.pdf-modal-close');
-    if (srcBtn) srcBtn.textContent = t('pdf.source', 'Sorgente .tex ↗');
+    if (srcBtn) {
+      srcBtn.textContent = activeSourceType === 'folder'
+        ? t('pdf.folder', 'Cartella GitHub ↗')
+        : t('pdf.source', 'Sorgente .tex ↗');
+    }
     if (tabBtn) tabBtn.textContent = t('pdf.openTab', 'Nuova scheda ↗');
     if (dlBtn) dlBtn.textContent = t('pdf.download', 'Scarica PDF');
     if (closeBtn) closeBtn.setAttribute('aria-label', t('pdf.close', 'Chiudi'));
+  }
+
+  function formatMb(bytes) {
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   }
 
   function closePdfModal() {
@@ -166,10 +181,23 @@
     const iframe = modal.querySelector('#pdf-modal-iframe');
     const loadingBox = modal.querySelector('#pdf-loading-state');
     const loadingMsg = modal.querySelector('#pdf-loading-msg');
+    const progressWrap = modal.querySelector('#pdf-progress-wrap');
+    const progressFill = modal.querySelector('#pdf-progress-fill');
+    const progressMeta = modal.querySelector('#pdf-progress-meta');
     const fallbackBtn = modal.querySelector('#pdf-fallback-btn');
     const spinner = modal.querySelector('.pdf-spinner');
 
     titleEl.textContent = opts.title || 'PDF';
+
+    // Determine source link label ('tex' vs 'folder' vs 'none')
+    if (opts.sourceType) {
+      activeSourceType = opts.sourceType;
+    } else if (opts.latexPath && opts.latexPath.indexOf('appunti_vari/') === 0) {
+      activeSourceType = 'folder';
+    } else {
+      activeSourceType = 'tex';
+    }
+    updatePdfLabels();
 
     // Bilingual CV switcher visibility
     if (opts.cvMode) {
@@ -181,8 +209,10 @@
       cvSwitch.hidden = true;
     }
 
-    // Source link (.tex directory on GitHub)
-    if (opts.sourceUrl) {
+    // Source link (.tex directory or GitHub folder)
+    if (activeSourceType === 'none') {
+      srcBtn.hidden = true;
+    } else if (opts.sourceUrl) {
       srcBtn.hidden = false;
       srcBtn.href = opts.sourceUrl;
     } else if (opts.latexPath) {
@@ -201,6 +231,7 @@
     if (opts.url && !opts.latexPath) {
       const safeUrl = encodeURI(opts.url);
       loadingBox.hidden = true;
+      if (progressWrap) progressWrap.hidden = true;
       iframe.src = safeUrl;
       tabBtn.href = safeUrl;
       dlBtn.href = safeUrl;
@@ -208,7 +239,7 @@
       return;
     }
 
-    // Remote NicoFava/Latex PDF path (zero-duplication in-site rendering!)
+    // Remote NicoFava/Latex PDF path (zero-duplication in-site rendering with live progress!)
     if (opts.latexPath) {
       const encoded = encodePathSegments(opts.latexPath);
       const rawUrl = LATEX_RAW_BASE + encoded;
@@ -221,6 +252,11 @@
       loadingBox.hidden = false;
       spinner.hidden = false;
       fallbackBtn.hidden = true;
+      if (progressWrap) {
+        progressWrap.hidden = true;
+        progressFill.style.width = '0%';
+        progressMeta.textContent = '';
+      }
       loadingMsg.textContent = t('pdf.loading', 'Caricamento PDF dal repository NicoFava/Latex...');
       iframe.src = 'about:blank';
 
@@ -230,10 +266,51 @@
       try {
         const res = await fetch(rawUrl, { signal: ctrl.signal });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const buf = await res.arrayBuffer();
-        if (ctrl.signal.aborted) return;
 
-        const blob = new Blob([buf], { type: 'application/pdf' });
+        const totalBytes = parseInt(res.headers.get('content-length') || '0', 10);
+        let blob;
+
+        if (res.body && typeof res.body.getReader === 'function') {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          let lastUiUpdate = 0;
+
+          if (progressWrap && totalBytes > 0) {
+            progressWrap.hidden = false;
+            progressMeta.textContent = '0% · 0.0 / ' + formatMb(totalBytes);
+          }
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (ctrl.signal.aborted) return;
+            chunks.push(value);
+            received += value.byteLength;
+
+            const now = performance.now();
+            if (progressWrap && (now - lastUiUpdate > 65 || (totalBytes > 0 && received >= totalBytes))) {
+              lastUiUpdate = now;
+              progressWrap.hidden = false;
+              if (totalBytes > 0) {
+                const pct = Math.min(100, Math.round((received / totalBytes) * 100));
+                progressFill.style.width = pct + '%';
+                progressMeta.textContent = pct + '% · ' + formatMb(received) + ' / ' + formatMb(totalBytes);
+              } else {
+                progressFill.style.width = '100%';
+                progressMeta.textContent = formatMb(received);
+              }
+            }
+          }
+
+          if (ctrl.signal.aborted) return;
+          blob = new Blob(chunks, { type: 'application/pdf' });
+        } else {
+          const buf = await res.arrayBuffer();
+          if (ctrl.signal.aborted) return;
+          blob = new Blob([buf], { type: 'application/pdf' });
+        }
+
         activeBlobUrl = URL.createObjectURL(blob);
         iframe.src = activeBlobUrl;
         tabBtn.href = activeBlobUrl;
@@ -253,6 +330,7 @@
           return;
         }
         spinner.hidden = true;
+        if (progressWrap) progressWrap.hidden = true;
         loadingMsg.textContent = t('pdf.error', 'Impossibile caricare l\'anteprima inline. Puoi aprire il PDF direttamente su GitHub.');
         fallbackBtn.textContent = t('pdf.openGithub', 'Apri su GitHub ↗');
         fallbackBtn.href = ghViewerUrl;
@@ -448,6 +526,8 @@
         latexPath: pdfBtn.getAttribute('data-latex-pdf') || null,
         title: pdfBtn.getAttribute('data-pdf-title') || 'Document',
         sourceUrl: pdfBtn.getAttribute('data-pdf-source') || null,
+        sourceType: pdfBtn.getAttribute('data-source-type') || null,
+        filename: pdfBtn.getAttribute('data-pdf-filename') || null,
         triggerEl: pdfBtn
       });
     }

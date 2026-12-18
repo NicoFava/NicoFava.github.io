@@ -34,8 +34,8 @@
         en: 'Teaching & Notes — Nicolò Favagrossa'
       },
       description: {
-        it: 'Appunti universitari in LaTeX, 10 relazioni di laboratorio di fisica, esercizi svolti e lezioni private di Matematica e Fisica.',
-        en: 'University physics lecture notes in LaTeX, 10 laboratory reports, solved exercises, and private tutoring in Mathematics and Physics.'
+        it: 'Appunti universitari in LaTeX e manoscritti digitali, oltre 660 pagine di temi d\'esame svolti di Fisica, 10 relazioni di laboratorio e lezioni private di Matematica e Fisica.',
+        en: 'University physics and math lecture notes (LaTeX and digital handwritten), 660+ pages of solved exams, 10 laboratory reports, and private tutoring.'
       }
     },
     blog: {
@@ -204,20 +204,20 @@
     'projects.labReport': { it: 'Relazione PDF', en: 'Lab Report PDF' },
 
     /* --- Home Teaching Teaser --- */
-    'homeTeach.kicker': { it: '05 // Teaching & Archivio LaTeX', en: '05 // Teaching & LaTeX Archive' },
-    'homeTeach.title': { it: 'Appunti, Relazioni e Didattica', en: 'Lecture Notes, Lab Reports & Tutoring' },
+    'homeTeach.kicker': { it: '05 // Teaching & Archivio Appunti', en: '05 // Teaching & Study Archive' },
+    'homeTeach.title': { it: 'Appunti, Esami Svolti e Didattica', en: 'Lecture Notes, Solved Exams & Tutoring' },
     'homeTeach.subtitle': {
-      it: 'Tutto il materiale accademico curato in NicoFava/Latex, consultabile direttamente in PDF sul sito',
-      en: 'Academic material from NicoFava/Latex, viewable directly in the built-in PDF reader'
+      it: 'Appunti universitari (LaTeX e manoscritti), raccolte di temi d\'esame svolti e relazioni di laboratorio, consultabili direttamente in PDF sul sito',
+      en: 'University lecture notes (LaTeX & handwritten), solved past exams, and lab reports — viewable directly in the built-in PDF reader'
     },
     'homeTeach.cta': { it: 'Apri la sezione Teaching', en: 'Open Teaching Archive' },
-    'homeTeach.c1.kicker': { it: 'CORSI MAGISTRALI & TRIENNALE', en: 'COURSE NOTES' },
-    'homeTeach.c1.title': { it: 'Appunti in LaTeX & Esercizi', en: 'LaTeX Lecture Notes & Exercises' },
+    'homeTeach.c1.kicker': { it: '8 CORSI · 660+ PP. ESAMI SVOLTI', en: '8 COURSES · 660+ PP. SOLVED EXAMS' },
+    'homeTeach.c1.title': { it: 'Appunti (LaTeX & Manoscritti) + Esami', en: 'Lecture Notes & Solved Past Exams' },
     'homeTeach.c1.desc': {
-      it: 'Appunti completi di Istituzioni di Fisica Nucleare e Subnucleare (Prof. Andreazza), Interazioni Elettrodeboli (Prof. Ragusa) ed esercizi svolti.',
-      en: 'Complete LaTeX lecture notes for Nuclear & Subnuclear Physics (Prof. Andreazza), Electroweak Interactions (Prof. Ragusa), and solved exercises.'
+      it: 'Appunti di Nucleare, Elettrodeboli, Geometria e Gruppi, Elettromagnetismo, Meccanica Analitica, Analisi e Geometria, più raccolte complete di esami svolti.',
+      en: 'Lecture notes across Nuclear, Electroweak, Geometry & Groups, Electromagnetism, Analytical Mechanics, Analysis & Geometry, plus complete solved exam collections.'
     },
-    'homeTeach.c1.link': { it: 'Sfoglia gli appunti →', en: 'Browse notes →' },
+    'homeTeach.c1.link': { it: 'Sfoglia appunti ed esami →', en: 'Browse notes & exams →' },
     'homeTeach.c2.kicker': { it: '10 ESPERIMENTI CON PLOT', en: '10 LAB EXPERIMENTS' },
     'homeTeach.c2.title': { it: 'Archivio Relazioni di Laboratorio', en: 'Laboratory Reports Archive' },
     'homeTeach.c2.desc': {
@@ -243,23 +243,39 @@
 
     /* --- Teaching Subpage --- */
     'teachingPage.kicker': { it: 'ARCHIVIO DIDATTICO · NICOFAVA/LATEX', en: 'EDUCATIONAL ARCHIVE · NICOFAVA/LATEX' },
-    'teachingPage.title': { it: 'Teaching, Appunti & Relazioni', en: 'Teaching, Notes & Lab Reports' },
+    'teachingPage.title': { it: 'Teaching, Appunti & Esami Svolti', en: 'Teaching, Notes & Solved Exams' },
     'teachingPage.subtitle': {
-      it: 'Appunti universitari scritti in LaTeX, archivio completo delle relazioni sperimentali con anteprime dei grafici e lezioni private di Matematica e Fisica. Tutti i PDF si aprono direttamente qui.',
-      en: 'University lecture notes typeset in LaTeX, complete experimental lab report archive with plot previews, and private tutoring in Mathematics and Physics. All PDFs open directly on-site.'
+      it: 'Appunti universitari in LaTeX e manoscritti digitali, raccolte complete di temi d\'esame svolti, 10 relazioni di laboratorio con anteprime grafiche e lezioni private di Matematica e Fisica. Tutti i PDF si aprono direttamente qui.',
+      en: 'University lecture notes (LaTeX and digital handwritten), complete collections of solved past exams, 10 experimental lab reports with plot previews, and private tutoring in Mathematics and Physics. All PDFs open directly on-site.'
     },
-    'teachingPage.stat1': { it: 'Appunti & Dispense', en: 'Lecture Notes' },
+    'teachingPage.stat1': { it: 'Appunti di Corso', en: 'Course Notes' },
+    'teachingPage.statExams': { it: 'Raccolte Esami', en: 'Exam Collections' },
     'teachingPage.stat2': { it: 'Relazioni di Lab', en: 'Lab Reports' },
     'teachingPage.repoBtn': { it: 'Repository NicoFava/Latex ↗', en: 'NicoFava/Latex Repo ↗' },
-    'teaching.notes.kicker': { it: '01 // Dispense & Approfondimenti', en: '01 // Lecture Notes & Handouts' },
-    'teaching.notes.title': { it: 'Appunti Universitari (LaTeX)', en: 'University Lecture Notes (LaTeX)' },
+    'teaching.notes.kicker': { it: '01 // Dispense & Appunti dei Corsi', en: '01 // Lecture Notes & Handouts' },
+    'teaching.notes.title': { it: 'Appunti Universitari (LaTeX & Manoscritti)', en: 'University Lecture Notes (LaTeX & Handwritten)' },
     'teaching.notes.subtitle': {
-      it: 'Clicca sulle figure per ingrandirle o espandi gli argomenti trattati prima di aprire il PDF.',
-      en: 'Click any figure to zoom or expand the covered syllabus before opening the PDF.'
+      it: 'Appunti completi dei corsi di Fisica e Matematica (UniMi): clicca sulle anteprime per ingrandirle o espandi gli argomenti prima di aprire il PDF.',
+      en: 'Complete Physics and Mathematics lecture notes (UniMi): click any preview to zoom or expand the covered syllabus before opening the PDF.'
     },
+    'teaching.notes.filter.all': { it: 'Tutti', en: 'All' },
+    'teaching.notes.filter.handwritten': { it: 'Manoscritti', en: 'Handwritten' },
+    'teaching.notes.filter.physics': { it: 'Fisica', en: 'Physics' },
+    'teaching.notes.filter.math': { it: 'Matematica', en: 'Mathematics' },
+    'teaching.format.handwritten': { it: 'Manoscritto', en: 'Handwritten' },
     'teaching.notes.showTopics': { it: 'Mostra argomenti trattati', en: 'Show covered topics' },
     'teaching.notes.hideTopics': { it: 'Nascondi argomenti', en: 'Hide topics' },
-    'teaching.labs.kicker': { it: '02 // Fisica Sperimentale UniMi', en: '02 // Experimental Physics UniMi' },
+    'teaching.exams.kicker': { it: '02 // Esercitazione & Appelli Svolti', en: '02 // Practice & Worked Past Exams' },
+    'teaching.exams.title': { it: 'Temi d\'Esame Svolti & Eserciziari', en: 'Solved Past Exams & Problem Sets' },
+    'teaching.exams.subtitle': {
+      it: 'Oltre 660 pagine di temi d\'esame svolti passo-passo (con testi originali) ed esercizi commentati. Clicca su una raccolta per ispezionare un\'anteprima e aprire il PDF.',
+      en: 'Over 660 pages of step-by-step solved past exams (with original prompts) and worked problem sets. Click any collection to preview a sample page and open the full PDF.'
+    },
+    'teaching.exams.filter.all': { it: 'Tutte', en: 'All' },
+    'teaching.exams.search': { it: 'Cerca esame o argomento (es. Zeeman, Gauge)...', en: 'Search exam or topic (e.g. Zeeman, Gauge)...' },
+    'teaching.exams.empty': { it: 'Nessuna raccolta trovata con questo filtro.', en: 'No exam collections match this filter.' },
+    'teaching.exams.zoomPage': { it: 'Ingrandisci pagina', en: 'Zoom sample page' },
+    'teaching.labs.kicker': { it: '03 // Fisica Sperimentale UniMi', en: '03 // Experimental Physics UniMi' },
     'teaching.labs.title': { it: 'Archivio Relazioni di Laboratorio', en: 'Laboratory Reports Archive' },
     'teaching.labs.subtitle': {
       it: 'Clicca su una relazione per vedere il plot sperimentale, la sintesi della misura e aprire il PDF completo.',
@@ -274,7 +290,7 @@
     'teaching.labs.openPdf': { it: 'Apri PDF nel sito', en: 'Open PDF on-site' },
     'teaching.labs.empty': { it: 'Nessuna relazione trovata con questo filtro.', en: 'No lab reports match this filter.' },
 
-    'teaching.tutor.kicker': { it: '03 // Lezioni Private & Mentoring', en: '03 // Private Tutoring & Mentoring' },
+    'teaching.tutor.kicker': { it: '04 // Lezioni Private & Mentoring', en: '04 // Private Tutoring & Mentoring' },
     'teaching.tutor.title': { it: 'Lezioni di Matematica e Fisica', en: 'Mathematics & Physics Tutoring' },
     'teaching.tutor.intro': {
       it: 'Oltre alla ricerca, seguo studenti delle scuole superiori e futuri universitari con un metodo pratico: capire la logica fisica e matematica dietro i problemi, invece di memorizzare formule a caso.',
@@ -316,6 +332,7 @@
     'pdf.openTab': { it: 'Nuova scheda ↗', en: 'New tab ↗' },
     'pdf.download': { it: 'Scarica PDF', en: 'Download PDF' },
     'pdf.source': { it: 'Sorgente .tex ↗', en: '.tex Source ↗' },
+    'pdf.folder': { it: 'Cartella GitHub ↗', en: 'GitHub Folder ↗' },
     'pdf.close': { it: 'Chiudi', en: 'Close' },
     'pdf.loading': { it: 'Caricamento PDF dal repository NicoFava/Latex...', en: 'Loading PDF from NicoFava/Latex repository...' },
     'pdf.error': { it: 'Impossibile caricare l\'anteprima inline. Apri il documento direttamente su GitHub.', en: 'Unable to render inline preview. Open the document directly on GitHub.' },

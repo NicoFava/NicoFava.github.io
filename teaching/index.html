@@ -8,13 +8,13 @@
 
   <!-- SEO -->
   <title>Teaching &amp; Appunti — Nicolò Favagrossa</title>
-  <meta name="description" content="Appunti universitari in LaTeX, 10 relazioni di laboratorio di fisica, esercizi svolti e lezioni private di Matematica e Fisica.">
+  <meta name="description" content="Appunti universitari in LaTeX e manoscritti digitali, oltre 660 pagine di temi d'esame svolti di Fisica, 10 relazioni di laboratorio e lezioni private di Matematica e Fisica.">
   <meta name="author" content="Nicolò Favagrossa">
   <link rel="canonical" href="https://nicofava.github.io/teaching/">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:title" content="Teaching &amp; Appunti — Nicolò Favagrossa">
-  <meta property="og:description" content="University physics lecture notes in LaTeX, 10 laboratory reports with plot previews, and private tutoring in Mathematics and Physics.">
+  <meta property="og:description" content="University physics &amp; math lecture notes (LaTeX and digital handwritten), 660+ pages of solved exams, 10 laboratory reports, and private tutoring.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nicofava.github.io/teaching/">
   <meta property="og:image" content="https://nicofava.github.io/assets/img/og-preview.png?v=6">
@@ -36,7 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/style.css?v=7">
 </head>
 <body data-page="teaching">
 
@@ -88,13 +88,14 @@
         <div class="page-header-row">
           <div>
             <div class="section-kicker" data-i18n="teachingPage.kicker">ARCHIVIO DIDATTICO · NICOFAVA/LATEX</div>
-            <h1 class="section-title" data-i18n="teachingPage.title">Teaching, Appunti &amp; Relazioni</h1>
+            <h1 class="section-title" data-i18n="teachingPage.title">Teaching, Appunti &amp; Esami Svolti</h1>
             <p class="section-subtitle" data-i18n="teachingPage.subtitle">
-              Appunti universitari scritti in LaTeX, archivio completo delle relazioni sperimentali con anteprime dei grafici e lezioni private di Matematica e Fisica. Tutti i PDF si aprono direttamente qui.
+              Appunti universitari in LaTeX e manoscritti digitali, raccolte complete di temi d'esame svolti, 10 relazioni di laboratorio con anteprime grafiche e lezioni private di Matematica e Fisica. Tutti i PDF si aprono direttamente qui.
             </p>
           </div>
           <div class="page-stats-bar">
-            <span class="page-stat-chip"><strong>3</strong> <span data-i18n="teachingPage.stat1">Appunti &amp; Dispense</span></span>
+            <span class="page-stat-chip"><strong>8</strong> <span data-i18n="teachingPage.stat1">Appunti di Corso</span></span>
+            <span class="page-stat-chip"><strong>5</strong> <span data-i18n="teachingPage.statExams">Raccolte Esami</span></span>
             <span class="page-stat-chip"><strong>10</strong> <span data-i18n="teachingPage.stat2">Relazioni di Lab</span></span>
             <a href="https://github.com/NicoFava/Latex" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="teachingPage.repoBtn">Repository NicoFava/Latex ↗</a>
           </div>
@@ -107,11 +108,17 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker" data-i18n="teaching.notes.kicker">01 // Dispense &amp; Approfondimenti</div>
-            <h2 class="section-title" data-i18n="teaching.notes.title">Appunti Universitari (LaTeX)</h2>
+            <div class="section-kicker" data-i18n="teaching.notes.kicker">01 // Dispense &amp; Appunti dei Corsi</div>
+            <h2 class="section-title" data-i18n="teaching.notes.title">Appunti Universitari (LaTeX &amp; Manoscritti)</h2>
             <p class="section-subtitle" data-i18n="teaching.notes.subtitle">
-              Clicca sulle figure per ingrandirle o espandi gli argomenti trattati prima di aprire il PDF.
+              Appunti completi dei corsi di Fisica e Matematica (UniMi): clicca sulle anteprime per ingrandirle o espandi gli argomenti prima di aprire il PDF.
             </p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="projects-filters" id="teaching-notes-filters" role="group" aria-label="Course notes filters">
+            <!-- Populated dynamically by teaching.js -->
           </div>
         </div>
 
@@ -121,12 +128,41 @@
       </div>
     </section>
 
-    <!-- ==================== 02. LAB REPORTS ARCHIVE ==================== -->
-    <section id="labs" class="section-band">
+    <!-- ==================== 02. SOLVED EXAMS & EXERCISES ==================== -->
+    <section id="exams" class="section-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker" data-i18n="teaching.labs.kicker">02 // Fisica Sperimentale UniMi</div>
+            <div class="section-kicker" data-i18n="teaching.exams.kicker">02 // Esercitazione &amp; Appelli Svolti</div>
+            <h2 class="section-title" data-i18n="teaching.exams.title">Temi d'Esame Svolti &amp; Eserciziari</h2>
+            <p class="section-subtitle" data-i18n="teaching.exams.subtitle">
+              Oltre 660 pagine di temi d'esame svolti passo-passo (con testi originali) ed esercizi commentati. Clicca su una raccolta per ispezionare un'anteprima e aprire il PDF.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="projects-filters" id="teaching-exams-filters" role="group" aria-label="Solved exams filters">
+            <!-- Populated dynamically by teaching.js -->
+          </div>
+          <div class="search-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="teaching-exams-search" class="search-input" placeholder="Cerca esame o argomento (es. Zeeman, Gauge)..." data-i18n-placeholder="teaching.exams.search" aria-label="Cerca raccolta temi d'esame">
+          </div>
+        </div>
+
+        <div class="lab-list" id="teaching-exams-list">
+          <!-- Populated dynamically by teaching.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. LAB REPORTS ARCHIVE ==================== -->
+    <section id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="teaching.labs.kicker">03 // Fisica Sperimentale UniMi</div>
             <h2 class="section-title" data-i18n="teaching.labs.title">Archivio Relazioni di Laboratorio</h2>
             <p class="section-subtitle" data-i18n="teaching.labs.subtitle">
               Clicca su una relazione per vedere il plot sperimentale, la sintesi della misura e aprire il PDF completo.
@@ -150,12 +186,12 @@
       </div>
     </section>
 
-    <!-- ==================== 03. PRIVATE TUTORING ==================== -->
-    <section id="tutoring">
+    <!-- ==================== 04. PRIVATE TUTORING ==================== -->
+    <section id="tutoring" class="section-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker" data-i18n="teaching.tutor.kicker">03 // Lezioni Private &amp; Mentoring</div>
+            <div class="section-kicker" data-i18n="teaching.tutor.kicker">04 // Lezioni Private &amp; Mentoring</div>
             <h2 class="section-title" data-i18n="teaching.tutor.title">Lezioni di Matematica e Fisica</h2>
           </div>
         </div>
@@ -228,10 +264,10 @@
   </button>
 
   <!-- ==================== SCRIPTS ==================== -->
-  <script src="../js/i18n.js?v=4"></script>
-  <script src="../js/viewer.js?v=6"></script>
-  <script src="../js/teaching.js?v=4"></script>
-  <script src="../js/main.js?v=4"></script>
+  <script src="../js/i18n.js?v=7"></script>
+  <script src="../js/viewer.js?v=7"></script>
+  <script src="../js/teaching.js?v=7"></script>
+  <script src="../js/main.js?v=7"></script>
 
 </body>
 </html>
